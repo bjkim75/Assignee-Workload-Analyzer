@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storyboard Review 단계 도입안</title>
+  <style>
+    :root {
+      --navy: #16243a;
+      --blue: #2166f3;
+      --blue-soft: #eaf1ff;
+      --cyan: #19a7a0;
+      --ink: #202938;
+      --muted: #667085;
+      --line: #dce3ed;
+      --paper: #ffffff;
+      --canvas: #f3f6fa;
+      --amber: #c76b00;
+      --amber-soft: #fff5e6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    .hero {
+      color: white;
+      background:
+        radial-gradient(circle at 86% 20%, rgba(50, 126, 255, .38), transparent 30%),
+        linear-gradient(130deg, #101a2c 0%, #183b70 72%, #2166f3 100%);
+      padding: 64px 24px 58px;
+    }
+    .hero-inner, main { width: min(1120px, 100%); margin: 0 auto; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      color: #bdd2ff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(32px, 5vw, 54px); line-height: 1.16; letter-spacing: -.04em; }
+    .hero p { max-width: 760px; margin: 20px 0 0; color: #dbe6fb; font-size: 18px; }
+
+    main { padding: 42px 24px 80px; }
+    section { margin: 0 0 42px; }
+    h2 { margin: 0 0 18px; color: var(--navy); font-size: 27px; letter-spacing: -.025em; }
+    h3 { margin: 0 0 8px; color: var(--navy); font-size: 19px; }
+    p { margin: 0 0 10px; }
+    .lead {
+      padding: 26px 28px;
+      border-left: 5px solid var(--blue);
+      border-radius: 0 14px 14px 0;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgba(29, 48, 75, .07);
+      font-size: 18px;
+    }
+    .grid { display: grid; gap: 18px; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: 0 6px 18px rgba(29, 48, 75, .05);
+    }
+    .number {
+      display: inline-grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      color: var(--blue);
+      background: var(--blue-soft);
+      font-weight: 900;
+    }
+    ul { margin: 9px 0 0; padding-left: 20px; }
+    li + li { margin-top: 5px; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .flow-step {
+      position: relative;
+      display: flex;
+      min-height: 105px;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border: 1px solid #cfdaf0;
+      border-radius: 14px;
+      background: white;
+      text-align: center;
+      font-weight: 750;
+    }
+    .flow-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      z-index: 2;
+      right: -17px;
+      top: 50%;
+      padding: 0 4px;
+      color: var(--blue);
+      background: var(--canvas);
+      transform: translateY(-50%);
+      font-size: 22px;
+    }
+
+    table { width: 100%; border-collapse: collapse; border-radius: 14px; overflow: hidden; background: white; }
+    th, td { padding: 16px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: white; background: var(--navy); font-size: 14px; }
+    tr:last-child td { border-bottom: 0; }
+
+    .version-line {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    .version {
+      padding: 18px 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: white;
+      text-align: center;
+    }
+    .version strong { display: block; color: var(--blue); font-size: 22px; }
+    .version.review { color: white; border-color: var(--blue); background: var(--blue); }
+    .version.review strong { color: white; }
+
+    .decision {
+      padding: 28px;
+      border: 1px solid #f3d19e;
+      border-radius: 16px;
+      background: var(--amber-soft);
+    }
+    .decision h2 { color: #713b00; }
+    .decision ol { margin: 0; padding-left: 23px; }
+    .decision li + li { margin-top: 12px; }
+
+    .recommendation {
+      padding: 30px;
+      border-radius: 18px;
+      color: white;
+      background: linear-gradient(135deg, #137e79, #19a7a0);
+      box-shadow: 0 12px 30px rgba(16, 128, 122, .2);
+    }
+    .recommendation h2 { color: white; }
+    .note { color: var(--muted); font-size: 14px; }
+    .tag {
+      display: inline-block;
+      margin: 4px 4px 0 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #174b9c;
+      background: var(--blue-soft);
+      font-size: 13px;
+      font-weight: 750;
+    }
+    footer { padding-top: 10px; color: var(--muted); text-align: center; font-size: 13px; }
+
+    @media (max-width: 820px) {
+      .grid.three, .grid.two { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .flow-step { min-height: auto; }
+      .flow-step:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -20px; transform: translateX(50%); }
+      .version-line { grid-template-columns: repeat(2, 1fr); }
+      table { display: block; overflow-x: auto; }
+    }
+
+    @media print {
+      body { background: white; }
+      .hero { padding: 36px 24px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      main { padding-top: 28px; }
+      section { break-inside: avoid; margin-bottom: 28px; }
+      .card, .lead { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Meeting Summary · Decision Proposal</span>
+      <h1>Storyboard Review<br>단계 도입안</h1>
+      <p>주요 SB의 UI·정책·Activity 품질을 사전에 검증하고, 모듈 간 의존성을 확인하기 위한 Peer Review 운영 방안</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. 회의 목적</h2>
+      <div class="lead">
+        기존 Storyboard(SB) 작성 프로세스에 <strong>공식 Review 단계</strong>를 추가하고, 리뷰 대상·Reviewer 구성·의견 등록 방법·문서 버전 운영 기준을 결정한다.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. SB Review 핵심 항목</h2>
+      <div class="grid three">
+        <article class="card">
+          <span class="number">01</span>
+          <h3>UI 표준 준수</h3>
+          <p>CX팀이 제공하는 UI 표준 Guide를 기준으로 화면 구성과 UI 요소의 일관성 및 적정성을 검토한다.</p>
+          <span class="tag">CX Guide</span><span class="tag">UI 일관성</span>
+        </article>
+        <article class="card">
+          <span class="number">02</span>
+          <h3>정책서 상세 수준</h3>
+          <p>개발에 필요한 정책, 조건, 정상·예외 처리 기준과 업무 규칙이 충분하고 명확하게 작성되었는지 확인한다.</p>
+          <span class="tag">업무 정책</span><span class="tag">예외 조건</span>
+        </article>
+        <article class="card">
+          <span class="number">03</span>
+          <h3>Activity 상세 수준</h3>
+          <p>클릭, 입력, 이동, 분기, 상태 변화 및 오류 처리 등 사용자 행동에 따른 화면 동작이 충분히 정의되었는지 검토한다.</p>
+          <span class="tag">Interaction</span><span class="tag">화면 동작</span>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 적용 대상 선정</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>선별 Review 방식</h3>
+          <p>전체 SB를 일괄 검토하지 않고 주요 화면을 우선 선정한다. 예를 들어 전체 100개 중 약 20개를 Review 대상으로 지정할 수 있다.</p>
+        </article>
+        <article class="card">
+          <h3>우선 선정 기준</h3>
+          <ul>
+            <li>MEGA Process에 포함되는 주요 화면</li>
+            <li>다른 모듈과의 의존성 또는 영향도가 높은 화면</li>
+            <li>정책이나 Activity가 복잡한 화면</li>
+            <li>새로운 UI 패턴이 적용된 화면</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Review 진행 절차</h2>
+      <div class="flow" aria-label="Review 진행 절차">
+        <div class="flow-step">Review 대상<br>SB 선정</div>
+        <div class="flow-step">화면별<br>Reviewer 지정</div>
+        <div class="flow-step">Figma 의견 작성<br>또는 회의 진행</div>
+        <div class="flow-step">작성자 의견 반영<br>및 조치</div>
+        <div class="flow-step">Review 완료<br>및 버전 전환</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Reviewer 구성과 책임</h2>
+      <table>
+        <thead>
+          <tr><th>구성원</th><th>역할</th><th>주요 검토 관점</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Domain 담당자</strong></td>
+            <td>SB 작성자이며 정책과 업무 흐름을 설명하고 Review 의견을 반영한다.</td>
+            <td>업무 목적, 정책 정확성, 구현 필요 정보</td>
+          </tr>
+          <tr>
+            <td><strong>CX 담당자</strong></td>
+            <td>CX팀의 UI 표준 Guide에 따라 화면의 적정성과 일관성을 검토한다.</td>
+            <td>UI 표준, 사용성, 디자인 일관성</td>
+          </tr>
+          <tr>
+            <td><strong>타 Domain 담당자</strong></td>
+            <td>같은 팀의 다른 모듈 또는 타 팀 관점에서 교차 검토를 수행한다.</td>
+            <td>모듈 간 의존성, 정책 누락, 전체 품질</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. 의견 등록 및 관리</h2>
+      <div class="grid three">
+        <article class="card">
+          <h3>Jira</h3>
+          <p>Reviewer를 참여자로 등록하고 Review 요청, 진행 상태, 조치 결과와 완료 여부를 추적한다.</p>
+        </article>
+        <article class="card">
+          <h3>Figma</h3>
+          <p>화면의 구체적인 위치에 UI·정책·Activity 관련 의견을 직접 작성한다.</p>
+        </article>
+        <article class="card">
+          <h3>Review 회의</h3>
+          <p>문서만으로 해결하기 어려운 의견 충돌, 의존성 또는 정책 조정이 필요한 경우 진행한다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>7. 함께 검토할 품질 기준</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>모듈 간 의존성</h3>
+          <ul>
+            <li>다른 모듈의 SB와 흐름이 연결되는가?</li>
+            <li>선행·후행 화면 또는 기능이 존재하는가?</li>
+            <li>정책 변경이 다른 모듈에 영향을 주는가?</li>
+            <li>용어, 데이터 및 상태 정의가 일치하는가?</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>SB 품질</h3>
+          <ul>
+            <li>추가 질의 없이 개발 가능한 수준인가?</li>
+            <li>UI 표준 Guide가 반영되었는가?</li>
+            <li>정상·예외 정책이 충분히 정의되었는가?</li>
+            <li>사용자 Activity와 화면 반응이 명확한가?</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>8. 문서 버전 운영안</h2>
+      <div class="version-line">
+        <div class="version"><strong>0.2</strong>초안 작성</div>
+        <div class="version review"><strong>0.4</strong>Review 수행</div>
+        <div class="version"><strong>0.5</strong>의견 반영</div>
+        <div class="version"><strong>0.8</strong>최종 정합성 확인</div>
+        <div class="version"><strong>1.0</strong>확정·승인</div>
+        <div class="version"><strong>2.0</strong>주요 개정</div>
+      </div>
+      <p class="note" style="margin-top:14px">※ 0.4가 Review 시작 상태인지 완료 상태인지 결정하고, 필요하면 문서 버전과 Review 상태(요청·진행 중·의견 반영·승인)를 분리해 관리한다.</p>
+    </section>
+
+    <section class="decision">
+      <h2>9. 회의 의사결정 Point</h2>
+      <ol>
+        <li><strong>대상 선정:</strong> 일정 비율, MEGA Process 또는 중요도·의존성·복잡도 중 어떤 기준을 적용할 것인가?</li>
+        <li><strong>Reviewer 지정:</strong> 세 역할을 필수로 둘 것인가? 누가 Reviewer를 지정할 것인가?</li>
+        <li><strong>Review 방식:</strong> 다음 방식 중 어떤 방법을 적용할 것인가? 단일 방식으로 운영할지, 목적에 따라 병행할지도 함께 결정한다.
+          <ul>
+            <li><strong>Jira:</strong> Reviewer를 참여자로 등록하고 Review 의견과 조치 결과를 Jira에서 관리</li>
+            <li><strong>Figma:</strong> 해당 화면의 구체적인 위치에 Review 의견을 직접 작성</li>
+            <li><strong>Review 회의:</strong> Reviewer가 참여하는 회의를 통해 의견을 검토하고 결과를 기록</li>
+          </ul>
+        </li>
+        <li><strong>0.4 버전:</strong> Review 수행 버전으로 추가하고, 어떤 조건에서 0.5로 전환할 것인가?</li>
+        <li><strong>완료 기준:</strong> 필수·권고 의견을 구분할 것인가? 최종 승인자는 누구인가?</li>
+      </ol>
+    </section>
+
+    <section class="recommendation">
+      <h2>권고 의사결정안</h2>
+      <p>전체 SB 중 <strong>MEGA Process에 해당하거나 모듈 간 의존성과 영향도가 높은 주요 화면</strong>을 Review 대상으로 선정한다. 각 화면에 Domain 담당자, CX 담당자, 타 Domain 담당자를 Reviewer로 지정한다. 세부 의견은 Figma에 작성하고, Review 상태와 조치 결과는 Jira에서 관리하며, 의견 충돌이나 정책 조정이 필요한 경우에만 회의를 진행한다. <strong>SB 0.4 버전을 Review 수행 단계</strong>로 정의하고 필수 의견 반영 후 0.5로 전환한다.</p>
+    </section>
+
+    <footer>
+      용어 확인 필요: 문서 내 MGEA/MEGA Process 표기는 공식 명칭 확인 후 통일
+    </footer>
+  </main>
+</body>
+</html>

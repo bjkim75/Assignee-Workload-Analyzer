@@ -1,0 +1,697 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Vite + React + TypeScript 프로젝트 스캐폴딩": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537581306
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537595059
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537852741
+      }
+    ],
+    "1.2 핵심 타입 및 상수 정의 (`src/core/types.ts`, `src/utils/constants.ts`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537581410
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537863275
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787538766684
+      }
+    ],
+    "2.1 Excel 파서 핵심 로직 구현 (`src/core/parser.ts`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537581474
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787538771905
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787539049642
+      }
+    ],
+    "2.2 Web Worker 래퍼 구현 (`src/workers/parser.worker.ts`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537581554
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787538772863
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787539050693
+      }
+    ],
+    "3.1 스키마 검증 로직 구현 (`src/core/validator.ts`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537581637
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787539061396
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787539699822
+      }
+    ],
+    "4.1 필드 정규화 로직 구현 (`src/core/normalizer.ts`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537581712
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787539735660
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540002250
+      }
+    ],
+    "5.1 업무 유형 분류 로직 구현 (`src/core/classifier.ts`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537581788
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787539736581
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540003284
+      }
+    ],
+    "6.1 완료 상태 판정 로직 구현 (`src/core/statusDeterminer.ts`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537581863
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787539737777
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540004429
+      }
+    ],
+    "6.3 월별 배분 계산 로직 구현 (`src/core/monthlyAllocator.ts`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537581937
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787539739075
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540005482
+      }
+    ],
+    "7. Checkpoint - 핵심 로직 검증": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582022
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540012203
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540027749
+      }
+    ],
+    "8.1 집계 로직 구현 (`src/core/aggregator.ts`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582090
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540033871
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540325606
+      }
+    ],
+    "8.3 AnalysisContext 구현 (`src/context/AnalysisContext.tsx`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582166
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540034877
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540326475
+      }
+    ],
+    "8.4 FilterContext 구현 (`src/context/FilterContext.tsx`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582236
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540035807
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540327411
+      }
+    ],
+    "9.1 App 루트 레이아웃 및 탭 네비게이션 구현": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582306
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540334261
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540620019
+      }
+    ],
+    "9.2 파일 업로드 컴포넌트 구현 (`src/components/upload/FileUploader.tsx`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582377
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540335262
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540620901
+      }
+    ],
+    "9.3 공통 필터 패널 구현 (`src/components/layout/FilterPanel.tsx`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582449
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540336355
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540621899
+      }
+    ],
+    "9.4 공통 컴포넌트 구현": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582521
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540338073
+      },
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540622812
+      }
+    ],
+    "10.1 요약 뷰 구현 (`src/components/views/SummaryView.tsx`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582592
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543570428
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543605491
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543759922
+      }
+    ],
+    "11.1 WBS 담당자 분석 뷰 구현 (`src/components/views/WBSAssigneeView.tsx`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582660
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543570488
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543765558
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544116716
+      }
+    ],
+    "11.2 WBS 담당자 차트 구현": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582731
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543570574
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543766563
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544117386
+      }
+    ],
+    "12.1 SKT/B 담당자 분석 뷰 구현 (`src/components/views/SKTBAssigneeView.tsx`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582795
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543570640
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543767671
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544118438
+      }
+    ],
+    "13.1 Track 분석 뷰 구현 (`src/components/views/TrackView.tsx`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582869
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543570692
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544124947
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544368812
+      }
+    ],
+    "14. Checkpoint - UI 뷰 검증": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537582936
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543570743
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544376130
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544433977
+      }
+    ],
+    "15.1 상세 데이터 뷰 구현 (`src/components/views/DetailView.tsx`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537583012
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543571129
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544440393
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544618109
+      }
+    ],
+    "15.2 데이터 품질 뷰 구현 (`src/components/views/DataQualityView.tsx`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537583082
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543571276
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544441378
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544619090
+      }
+    ],
+    "16.1 Excel/CSV 내보내기 구현 (`src/export/excelExporter.ts`, `src/export/csvExporter.ts`)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537583143
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543571337
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544625374
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544893291
+      }
+    ],
+    "17. Checkpoint - 전체 기능 검증": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537583213
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543571388
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544899313
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544976016
+      }
+    ],
+    "18.1 통합 테스트 작성": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537583287
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543571439
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544981668
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787545232979
+      }
+    ],
+    "18.3 성능 최적화 및 마무리": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537583366
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543571490
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787545239340
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787545612403
+      }
+    ],
+    "19. Final Checkpoint - 전체 테스트 통과 확인": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787537583436
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543571567
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787545619316
+      },
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787545710117
+      }
+    ],
+    "1. 프로젝트 초기 설정 및 핵심 타입 정의": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787538766722
+      }
+    ],
+    "2. Parser 모듈 구현 (SheetJS + Web Worker)": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787539050745
+      }
+    ],
+    "3. Validator 모듈 구현": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787539699884
+      }
+    ],
+    "4. Normalizer 모듈 구현": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540002314
+      }
+    ],
+    "5. Classifier 모듈 구현": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540003345
+      }
+    ],
+    "6. Status Determiner 및 Monthly Allocator 구현": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540005547
+      }
+    ],
+    "8. Aggregator 및 State Management 구현": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540327482
+      }
+    ],
+    "9. UI 레이아웃 및 파일 업로드 구현": [
+      {
+        "executionId": "f70484ce-1517-45d4-b881-ff5bfd3a24b6",
+        "chatSessionId": "sess_130330c8-a8fa-4215-83c6-5bd9acaefb16",
+        "timestamp": 1787540622916
+      }
+    ],
+    "10. Summary 뷰 구현": [
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787543760021
+      }
+    ],
+    "11. WBS 담당자 분석 뷰 구현": [
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544117476
+      }
+    ],
+    "12. SKT/B 담당자 분석 뷰 구현": [
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544118521
+      }
+    ],
+    "13. Track 분석 뷰 구현": [
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544368899
+      }
+    ],
+    "15. 상세 데이터 뷰 및 데이터 품질 뷰 구현": [
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544619179
+      }
+    ],
+    "16. Export 모듈 구현": [
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787544893401
+      }
+    ],
+    "18. 통합 테스트 및 성능 최적화": [
+      {
+        "executionId": "a639572b-a6b6-4415-b35b-2644fb822d87",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787545612804
+      }
+    ],
+    "2.3 Parser 모듈 단위 테스트 작성": [
+      {
+        "executionId": "bd725542-3c86-491f-8425-5fa21aa99056",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787545993382
+      },
+      {
+        "executionId": "bd725542-3c86-491f-8425-5fa21aa99056",
+        "chatSessionId": "sess_a33bd05d-3840-4bfc-ba89-fc659b2fb241",
+        "timestamp": 1787546183992
+      }
+    ]
+  }
+}
