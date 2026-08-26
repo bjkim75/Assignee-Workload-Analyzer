@@ -129,6 +129,13 @@ interface ConnectionEvidence {
 - 19종 데이터 이상 탐지
 - 심각도 분류
 
+### 3.7 AssigneeOverlapDetector (taskIdAggregator.ts 내 함수)
+- detectAssigneeOverlaps(groups): 전체 그룹 간 담당자 일정 겹침/중복 탐지
+- detectOverlapsForRole(groups, role): WBS/SKT/B 각각 검사
+- 일정 중복(exact): 시작일+종료일 동일
+- 일정 겹침(overlap): 기간 부분 겹침
+- UI에서 라디오 버튼으로 전체/겹침/중복 필터
+
 ## 4. UI 컴포넌트 설계
 
 ### 4.1 SBFTaskIdView (src/components/views/SBFTaskIdView.tsx)
@@ -168,8 +175,8 @@ interface ConnectionEvidence {
 
 ### 5.2 기존 Context와의 관계
 - AnalysisContext: 원본 ParsedTicket[] 제공 (소스)
-- FilterContext: 공통 필터 (연도, 담당자 등) 공유 또는 독립 (Open Question)
-- SbfAnalysisContext: SBF 전용 집계 결과 관리
+- FilterContext: SBF 탭에서는 사용하지 않음 (전체 데이터 대상)
+- SbfAnalysisContext: SBF 전용 집계 결과 관리 (필터 미적용)
 
 ## 6. 기존 코드 재사용
 
