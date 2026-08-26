@@ -4,7 +4,6 @@ import {
   getCoreRowModel,
   getSortedRowModel,
   getFilteredRowModel,
-  getPaginationRowModel,
   flexRender,
   type ColumnDef,
   type SortingState,
@@ -181,8 +180,6 @@ function TaskIdListTable({
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    initialState: { pagination: { pageSize: 20 } },
   });
 
   return (
@@ -198,10 +195,10 @@ function TaskIdListTable({
         />
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto">
+      {/* Table with fixed header and scroll */}
+      <div className="overflow-auto max-h-[600px]">
         <table className="min-w-full text-sm">
-          <thead>
+          <thead className="sticky top-0 z-10 bg-gray-50">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id} className="bg-gray-50 border-b border-gray-200">
                 {headerGroup.headers.map((header) => (
@@ -248,39 +245,6 @@ function TaskIdListTable({
         </table>
       </div>
 
-      {/* Pagination */}
-      <div className="flex items-center justify-between px-4 py-3 border-t border-gray-100">
-        <span className="text-xs text-gray-500">
-          {table.getFilteredRowModel().rows.length}개 중{' '}
-          {table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1}-
-          {Math.min(
-            (table.getState().pagination.pageIndex + 1) * table.getState().pagination.pageSize,
-            table.getFilteredRowModel().rows.length,
-          )}
-          개 표시
-        </span>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-            className="rounded border border-gray-300 px-2 py-1 text-xs disabled:opacity-40 hover:bg-gray-50"
-          >
-            이전
-          </button>
-          <span className="text-xs text-gray-600">
-            {table.getState().pagination.pageIndex + 1} / {table.getPageCount()}
-          </span>
-          <button
-            type="button"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-            className="rounded border border-gray-300 px-2 py-1 text-xs disabled:opacity-40 hover:bg-gray-50"
-          >
-            다음
-          </button>
-        </div>
-      </div>
     </div>
   );
 }
@@ -796,6 +760,25 @@ const WARNING_TYPE_LABELS: Record<WarningType, string> = {
   assignee_schedule_overlap: '담당자 일정 중복',
 };
 
+interface OverlapData {
+  role: string;
+  overlapType: 'exact' | 'overlap';
+  assignee: string;
+  otherTaskId: string;
+  otherJiraKey: string;
+  otherSummary: string;
+  otherStart: string;
+  otherEnd: string;
+}
+
+function parseOverlapData(message: string): OverlapData | null {
+  try {
+    return JSON.parse(message);
+  } catch {
+    return null;
+  }
+}
+
 function WarningSection({ group }: { group: TaskIdGroup }) {
   const [expandedTypes, setExpandedTypes] = useState<Set<WarningType>>(new Set());
   const [overlapFilter, setOverlapFilter] = useState<'all' | 'overlap' | 'exact'>('all');
@@ -879,34 +862,10 @@ function WarningSection({ group }: { group: TaskIdGroup }) {
               </button>
 
               {/* Expanded details */}
-              {isExpanded && (
+              {isExpanded && type !== 'assignee_schedule_overlap' && (
                 <div className="px-4 pb-3">
-                  {type === 'assignee_schedule_overlap' && (
-                    <div className="pb-2 flex items-center gap-4 text-xs">
-                      <label className="flex items-center gap-1 cursor-pointer">
-                        <input type="radio" name={`overlapFilter-${type}`} value="all" checked={overlapFilter === 'all'} onChange={() => setOverlapFilter('all')} className="w-3 h-3" />
-                        <span>전체</span>
-                      </label>
-                      <label className="flex items-center gap-1 cursor-pointer">
-                        <input type="radio" name={`overlapFilter-${type}`} value="overlap" checked={overlapFilter === 'overlap'} onChange={() => setOverlapFilter('overlap')} className="w-3 h-3" />
-                        <span>일정 겹침만</span>
-                      </label>
-                      <label className="flex items-center gap-1 cursor-pointer">
-                        <input type="radio" name={`overlapFilter-${type}`} value="exact" checked={overlapFilter === 'exact'} onChange={() => setOverlapFilter('exact')} className="w-3 h-3" />
-                        <span>일정 중복만</span>
-                      </label>
-                    </div>
-                  )}
                   <div className="space-y-1.5 pl-4 border-l-2 border-gray-200">
-                    {(type === 'assignee_schedule_overlap'
-                      ? warnings.filter(w => {
-                          if (overlapFilter === 'all') return true;
-                          if (overlapFilter === 'overlap') return w.message.includes('[일정 겹침]');
-                          if (overlapFilter === 'exact') return w.message.includes('[일정 중복]');
-                          return true;
-                        })
-                      : warnings
-                    ).map((w, idx) => (
+                    {warnings.map((w, idx) => (
                       <div key={idx} className="flex items-start gap-2 text-xs text-gray-600">
                         <span className="shrink-0 mt-0.5 w-1.5 h-1.5 rounded-full bg-gray-300" />
                         <div className="flex-1">
@@ -922,6 +881,77 @@ function WarningSection({ group }: { group: TaskIdGroup }) {
                   </div>
                 </div>
               )}
+
+              {type === 'assignee_schedule_overlap' && isExpanded && (() => {
+                // Parse all overlap warnings
+                const allOverlaps = warnings.map(w => parseOverlapData(w.message)).filter((d): d is OverlapData => d !== null);
+                
+                // Apply radio filter
+                const filtered = allOverlaps.filter(d => {
+                  if (overlapFilter === 'all') return true;
+                  if (overlapFilter === 'overlap') return d.overlapType === 'overlap';
+                  if (overlapFilter === 'exact') return d.overlapType === 'exact';
+                  return true;
+                });
+
+                // Group by role+assignee
+                const grouped = new Map<string, { role: string; assignee: string; items: OverlapData[] }>();
+                for (const d of filtered) {
+                  const key = `${d.role}|${d.assignee}`;
+                  if (!grouped.has(key)) {
+                    grouped.set(key, { role: d.role, assignee: d.assignee, items: [] });
+                  }
+                  grouped.get(key)!.items.push(d);
+                }
+
+                return (
+                  <div className="px-4 pb-3 space-y-3">
+                    {/* Radio buttons */}
+                    <div className="flex items-center gap-4 text-xs">
+                      <label className="flex items-center gap-1 cursor-pointer">
+                        <input type="radio" name="overlapFilter" value="all" checked={overlapFilter === 'all'} onChange={() => setOverlapFilter('all')} className="w-3 h-3" />
+                        <span>전체</span>
+                      </label>
+                      <label className="flex items-center gap-1 cursor-pointer">
+                        <input type="radio" name="overlapFilter" value="overlap" checked={overlapFilter === 'overlap'} onChange={() => setOverlapFilter('overlap')} className="w-3 h-3" />
+                        <span>일정 겹침만</span>
+                      </label>
+                      <label className="flex items-center gap-1 cursor-pointer">
+                        <input type="radio" name="overlapFilter" value="exact" checked={overlapFilter === 'exact'} onChange={() => setOverlapFilter('exact')} className="w-3 h-3" />
+                        <span>일정 중복만</span>
+                      </label>
+                    </div>
+
+                    {/* Grouped by assignee */}
+                    {Array.from(grouped.values()).map(({ role, assignee, items }) => (
+                      <div key={`${role}|${assignee}`} className="border-l-2 border-gray-200 pl-3">
+                        <p className="text-xs font-medium text-gray-700 mb-1">
+                          [{role}] {assignee} ({items.length}건)
+                        </p>
+                        <div className="space-y-1">
+                          {items.map((item, idx) => (
+                            <div key={idx} className="text-xs text-gray-600">
+                              <span className={`inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-medium mr-1 ${item.overlapType === 'exact' ? 'bg-red-100 text-red-700' : 'bg-orange-100 text-orange-700'}`}>
+                                {item.overlapType === 'exact' ? '일정 중복' : '일정 겹침'}
+                              </span>
+                              <span className="font-medium">{item.otherTaskId}</span>
+                              <span className="text-gray-400">({item.otherJiraKey})</span>
+                              <span className="ml-1">"{item.otherSummary}"</span>
+                              {item.overlapType === 'overlap' && (
+                                <span className="ml-1 text-gray-500">({item.otherStart}~{item.otherEnd})</span>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+
+                    {filtered.length === 0 && (
+                      <p className="text-xs text-gray-400">해당 유형의 일정 중복 없음</p>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
           );
         })}

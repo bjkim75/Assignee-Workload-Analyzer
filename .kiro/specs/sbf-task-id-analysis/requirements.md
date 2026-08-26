@@ -16,6 +16,9 @@ WBS Excel 파일의 `[N]SBF_업무ID/명` 기준으로 Jira Ticket을 그룹핑�
 - Req 12: Milestone 흐름도 삭제 (사용자 요청)
 - Req 16: 지연일수 컬럼 제거, 요약 전체 텍스트 표시
 - Req 17: multi_domain 경고 제거, assignee_schedule_overlap(담당자 일정 중복/겹침) 추가
+- Req 7.3: 점검 지연(inspection_after_end) 경고 삭제. 계획종료일과 SKT/B점검일은 별개 개념
+- Req 10.2: 페이지네이션 제거, 세로 스크롤(max-h 600px) + 헤더 고정(sticky)으로 변경
+- Req 17 추가: 담당자 일정 중복 경고 UI 고도화 - JSON 메타데이터 기반, 담당자별 그룹핑, 상대 ticket만 표시, 겹침/중복 라디오 필터
 
 ### Open Questions 해소:
 - Q4: 제외 Ticket은 완료율 분모에서 제외 (확정)

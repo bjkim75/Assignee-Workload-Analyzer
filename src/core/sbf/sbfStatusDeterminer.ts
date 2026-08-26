@@ -1,4 +1,4 @@
-import type { ParsedTicket } from '../types';
+﻿import type { ParsedTicket } from '../types';
 import type { SbfAnalysisStatus, TaskIdWarning } from './types';
 
 export interface SbfStatusResult {
@@ -68,18 +68,6 @@ export function determineSbfStatus(ticket: ParsedTicket): SbfStatusResult {
     isValidCompletion = true;
     sbfAnalysisStatus = '최종완료';
 
-    // 지연 계산: 점검일 > 종료일
-    if (planEndDate && inspectionDate > planEndDate) {
-      const inspDate = new Date(inspectionDate);
-      const endDate = new Date(planEndDate);
-      delayDays = Math.ceil((inspDate.getTime() - endDate.getTime()) / (1000 * 60 * 60 * 24));
-      warnings.push({
-        type: 'inspection_after_end',
-        severity: 'warning',
-        message: `점검일이 계획종료일보다 ${delayDays}일 지연되었습니다.`,
-        jiraKey: ticket.jiraKey,
-      });
-    }
 
     return { sbfAnalysisStatus, isValidCompletion, delayDays, warnings };
   }
@@ -103,3 +91,4 @@ export function determineSbfStatus(ticket: ParsedTicket): SbfStatusResult {
 
   return { sbfAnalysisStatus, isValidCompletion, delayDays, warnings };
 }
+

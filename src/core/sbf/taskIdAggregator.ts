@@ -327,25 +327,25 @@ function findNextMilestone(currentOrder: number): string | null {
  * 후행(order가 높은) ticket이 최종완료이면 경고를 추가한다.
  */
 function detectMilestoneReversal(group: TaskIdGroup, sortedTickets: typeof group.tickets): void {
-  const incompleteOrders: number[] = [];
-  const completedOrders: number[] = [];
+  const incompleteItems: { order: number; name: string }[] = [];
+  const completedItems: { order: number; name: string }[] = [];
 
   for (const t of sortedTickets) {
     if (t.sbfAnalysisStatus !== '최종완료') {
-      incompleteOrders.push(t.milestone.order);
+      incompleteItems.push({ order: t.milestone.order, name: t.milestone.standardName });
     } else {
-      completedOrders.push(t.milestone.order);
+      completedItems.push({ order: t.milestone.order, name: t.milestone.standardName });
     }
   }
 
   // 선행 미완료(낮은 order)가 후행 완료(높은 order)보다 앞서면 역전
-  for (const incOrder of incompleteOrders) {
-    for (const compOrder of completedOrders) {
-      if (incOrder < compOrder) {
+  for (const inc of incompleteItems) {
+    for (const comp of completedItems) {
+      if (inc.order < comp.order) {
         group.warnings.push({
           type: 'milestone_reversal',
           severity: 'warning',
-          message: `단계 역전: order ${incOrder} 미완료, order ${compOrder} 최종완료`,
+          message: `단계 역전: "${inc.name}" 미완료, "${comp.name}" 최종완료`,
         });
         return; // 한 번만 추가
       }
@@ -427,21 +427,50 @@ function detectOverlapsForRole(groups: TaskIdGroup[], role: 'wbs' | 'sktb'): voi
           const groupB = groups.find(g => g.taskId === items[j].taskId);
 
           const isExact = a.planStartDate === b.planStartDate && a.planEndDate === b.planEndDate;
-          const overlapType = isExact ? '일정 중복' : '일정 겹침';
-          const message = `[${roleLabel}][${overlapType}] ${assignee}: ${items[i].taskId}(${a.jiraKey}) "${a.summary}" 와 ${items[j].taskId}(${b.jiraKey}) "${b.summary}" (${a.planStartDate}~${a.planEndDate} / ${b.planStartDate}~${b.planEndDate})`;
+          const overlapType = isExact ? 'exact' : 'overlap';
 
-          const warning: TaskIdWarning = {
-            type: 'assignee_schedule_overlap' as WarningType,
-            severity: 'warning',
-            message,
-            jiraKey: a.jiraKey,
-          };
-
-          if (groupA && !groupA.warnings.some(w => w.message === message)) {
-            groupA.warnings.push(warning);
+          // For groupA: "other" is ticket B
+          if (groupA) {
+            const msgA = JSON.stringify({
+              role: roleLabel,
+              overlapType,
+              assignee,
+              otherTaskId: items[j].taskId,
+              otherJiraKey: b.jiraKey,
+              otherSummary: b.summary,
+              otherStart: b.planStartDate,
+              otherEnd: b.planEndDate,
+            });
+            if (!groupA.warnings.some(w => w.type === 'assignee_schedule_overlap' && w.message === msgA)) {
+              groupA.warnings.push({
+                type: 'assignee_schedule_overlap' as WarningType,
+                severity: 'warning',
+                message: msgA,
+                jiraKey: b.jiraKey,
+              });
+            }
           }
-          if (groupB && !groupB.warnings.some(w => w.message === message)) {
-            groupB.warnings.push({ ...warning, jiraKey: b.jiraKey });
+
+          // For groupB: "other" is ticket A
+          if (groupB) {
+            const msgB = JSON.stringify({
+              role: roleLabel,
+              overlapType,
+              assignee,
+              otherTaskId: items[i].taskId,
+              otherJiraKey: a.jiraKey,
+              otherSummary: a.summary,
+              otherStart: a.planStartDate,
+              otherEnd: a.planEndDate,
+            });
+            if (!groupB.warnings.some(w => w.type === 'assignee_schedule_overlap' && w.message === msgB)) {
+              groupB.warnings.push({
+                type: 'assignee_schedule_overlap' as WarningType,
+                severity: 'warning',
+                message: msgB,
+                jiraKey: a.jiraKey,
+              });
+            }
           }
         }
       }

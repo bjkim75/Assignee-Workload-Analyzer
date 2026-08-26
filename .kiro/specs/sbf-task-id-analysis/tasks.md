@@ -209,6 +209,11 @@
 - Milestone 표시 순서: 마지막 완료 → 현재 → 다음
 - 분석 대상: 상세설계 + Track 할당된 ticket만 (상위기획 제외)
 - Excel 날짜: cellDates:true + serial 보정 제거 (SheetJS가 이미 보정)
+- 점검 지연(inspection_after_end) 경고 삭제 (계획종료일과 점검일은 별개 개념)
+- 단계 역전 메시지: order 번호 → Milestone 이름으로 표시 (예: "Flow Revise" 미완료, "SB v0.2" 최종완료)
+- 담당자 일정 중복 UI 고도화: JSON 메타데이터, 담당자별 그룹핑, 상대 ticket만 표시
+- 업무 ID 목록: 페이지네이션 제거 → 세로 스크롤(600px) + 헤더 고정(sticky)
+- Excel 날짜: cellDates:true + serial 보정(serial-1) 제거 (SheetJS가 이미 보정)
 
 ## Task Dependency Graph
 

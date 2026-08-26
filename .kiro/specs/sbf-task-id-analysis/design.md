@@ -117,6 +117,7 @@ interface ConnectionEvidence {
 - determineSbfStatus(ticket): SbfAnalysisStatus
 - 기존 statusDeterminer 확장
 - 날짜 검증, 지연 계산, 경고 생성
+- 점검 지연(inspection_after_end) 경고 삭제 (계획종료일과 점검일은 별개 개념)
 
 ### 3.5 ConnectionResolver (src/core/sbf/connectionResolver.ts)
 - findConnections(upperGroups, detailGroups): ConnectionResult[]
@@ -134,7 +135,10 @@ interface ConnectionEvidence {
 - detectOverlapsForRole(groups, role): WBS/SKT/B 각각 검사
 - 일정 중복(exact): 시작일+종료일 동일
 - 일정 겹침(overlap): 기간 부분 겹침
-- UI에서 라디오 버튼으로 전체/겹침/중복 필터
+- 경고 메시지: JSON 메타데이터 형식 (role, overlapType, assignee, otherTaskId, otherJiraKey, otherSummary, otherStart, otherEnd)
+- UI: 담당자별 그룹핑 표시, 현재 업무ID의 ticket 정보는 미표시 (상대 ticket만)
+- 라디오 버튼: 전체/일정 겹침만/일정 중복만
+- 일정 중복: 일정 미표시 / 일정 겹침: 상대 일정 표시
 
 ## 4. UI 컴포넌트 설계
 
@@ -145,7 +149,10 @@ interface ConnectionEvidence {
 
 ### 4.2 TaskIdListTable (내부 컴포넌트)
 - @tanstack/react-table 사용
-- 검색, 정렬, 페이지네이션
+- 검색, 정렬
+- 페이지네이션 미사용 (세로 스크롤로 전체 목록 표시)
+- 헤더 고정 (sticky top-0)
+- max-height 600px, overflow-auto
 - 행 클릭으로 상세 선택
 
 ### 4.3 TaskIdDetailPanel (내부 컴포넌트)
