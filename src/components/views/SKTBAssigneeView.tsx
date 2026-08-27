@@ -445,31 +445,6 @@ export default function SKTBAssigneeView() {
         />
       )}
 
-      {/* 크로스탭에서 선택한 담당자의 월별 완료 분포 */}
-      {selectedCompletionAssignee && selectedCompletionAssigneeDist.length > 0 && (
-        <div className="rounded-lg border border-green-200 bg-green-50/30 p-4">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-green-800">
-              {selectedCompletionAssignee} - 월별 완료 분포 (SKT/B점검일 기준)
-            </h3>
-            <button type="button" onClick={() => setSelectedCompletionAssignee(null)} className="text-xs text-green-600 hover:text-green-800">닫기</button>
-          </div>
-          <ResponsiveContainer width="100%" height={250}>
-            <BarChart data={selectedCompletionAssigneeDist} margin={{ top: 5, right: 30, left: 20, bottom: 20 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-              <XAxis dataKey="month" tick={{ fontSize: 14, fill: '#6B7280' }} angle={-30} textAnchor="end" height={50} />
-              <YAxis allowDecimals={false} tick={{ fontSize: 14, fill: '#6B7280' }} />
-              <Tooltip contentStyle={{ fontSize: 14, borderRadius: 8 }} />
-              <Legend wrapperStyle={{ fontSize: 14 }} />
-              <Bar dataKey="final" stackId="stack" name="최종완료" fill="#10B981" />
-              <Bar dataKey="inspected" stackId="stack" name="검수완료" fill="#3B82F6" />
-              <Bar dataKey="excluded" stackId="stack" name="제외" fill="#6B7280" />
-              <Bar dataKey="inProgress" stackId="stack" name="진행중" fill="#F59E0B" />
-              <Bar dataKey="waiting" stackId="stack" name="대기" fill="#EF4444" radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      )}
     </div>
   );
 }
@@ -701,6 +676,7 @@ function DetailSubTypeTable({
     </div>
   );
 }
+
 
 
 
