@@ -16,6 +16,7 @@ const WBSAssigneeView = lazy(() => import('./components/views/WBSAssigneeView'))
 const SKTBAssigneeView = lazy(() => import('./components/views/SKTBAssigneeView'));
 const TrackView = lazy(() => import('./components/views/TrackView'));
 const SBFTaskIdView = lazy(() => import('./components/views/SBFTaskIdView'));
+const DomainKanbanView = lazy(() => import('./components/views/DomainKanbanView'));
 
 function AppContent() {
   const { analysisResult, error: contextError, fileName, reset } = useAnalysisContext();
@@ -138,6 +139,7 @@ function AppContent() {
         <Suspense fallback={<LoadingSpinner message="뷰를 불러오는 중..." />}>
           {activeTab === 'summary' && <SummaryView />}
           {activeTab === 'sbf-task-id' && <SBFTaskIdView />}
+          {activeTab === 'domain-kanban' && <DomainKanbanView />}
           {activeTab === 'wbs-assignee' && <WBSAssigneeView />}
           {activeTab === 'sktb-assignee' && <SKTBAssigneeView />}
           {activeTab === 'track' && <TrackView />}

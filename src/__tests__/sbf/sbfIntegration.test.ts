@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+﻿import { describe, it, expect } from 'vitest';
 import type { ParsedTicket } from '../../core/types';
 import {
   aggregateByTaskId,
@@ -358,7 +358,7 @@ describe('6. 경고 탐지', () => {
     expect(warning).toBeDefined();
   });
 
-  it('점검일 > 종료일이면 지연 일수를 계산한다', () => {
+  it('점검일 > 종료일이어도 정상 완료로 판정한다 (점검 지연 경고 삭제됨)', () => {
     const ticket = createTicket({
       inspectionDate: '2026-04-10',
       planStartDate: '2026-01-20',
@@ -367,9 +367,11 @@ describe('6. 경고 탐지', () => {
 
     const result = determineSbfStatus(ticket);
 
-    expect(result.delayDays).toBe(10);
+    expect(result.sbfAnalysisStatus).toBe('최종완료');
+    expect(result.isValidCompletion).toBe(true);
+    // inspection_after_end 경고는 삭제됨 (계획종료일과 점검일은 별개 개념)
     const warning = result.warnings.find(w => w.type === 'inspection_after_end');
-    expect(warning).toBeDefined();
+    expect(warning).toBeUndefined();
   });
 
   it('다중 Track이 존재하면 multi_track 경고를 생성한다', () => {
@@ -534,3 +536,4 @@ describe('10. 기존 기능 회귀 확인', () => {
     expect(groups).toHaveLength(0);
   });
 });
+

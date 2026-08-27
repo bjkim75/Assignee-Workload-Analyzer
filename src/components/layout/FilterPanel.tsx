@@ -218,12 +218,16 @@ export function FilterPanel({ activeTab }: FilterPanelProps) {
       </button>
 
       {/* 필터 본문 */}
-      {!isCollapsed && activeTab === 'sbf-task-id' && (
+      {!isCollapsed && (activeTab === 'sbf-task-id' || activeTab === 'domain-kanban') && (
         <div className="border-t border-gray-100 px-4 py-3">
-          <p className="text-sm text-gray-500">SBF 업무 ID 분석은 전체 데이터를 대상으로 분석합니다. (필터 비활성)</p>
+          <p className="text-sm text-gray-500">
+            {activeTab === 'sbf-task-id' 
+              ? 'SBF 업무 ID 분석은 전체 데이터를 대상으로 분석합니다. (필터 비활성)'
+              : '도메인 칸반보드는 자체 필터를 사용합니다. (필터 비활성)'}
+          </p>
         </div>
       )}
-      {!isCollapsed && activeTab !== 'sbf-task-id' && (
+      {!isCollapsed && activeTab !== 'sbf-task-id' && activeTab !== 'domain-kanban' && (
         <div className="border-t border-gray-100 px-4 py-3 space-y-3">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             <MultiSelect
