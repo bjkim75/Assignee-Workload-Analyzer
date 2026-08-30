@@ -6,6 +6,7 @@
 const TABS: Tab[] = [
   { id: 'summary', label: '요약' },
   { id: 'sbf-task-id', label: 'SBF 업무 ID 분석' },
+  { id: 'milestone-timeline', label: 'Milestone Timeline' },
   { id: 'domain-kanban', label: '도메인 칸반보드' },
   { id: 'track', label: 'Track 분석' },
   { id: 'wbs-assignee', label: 'WBS 담당자' },

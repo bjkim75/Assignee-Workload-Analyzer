@@ -16,6 +16,7 @@ const WBSAssigneeView = lazy(() => import('./components/views/WBSAssigneeView'))
 const SKTBAssigneeView = lazy(() => import('./components/views/SKTBAssigneeView'));
 const TrackView = lazy(() => import('./components/views/TrackView'));
 const SBFTaskIdView = lazy(() => import('./components/views/SBFTaskIdView'));
+const MilestoneTimelineView = lazy(() => import('./components/views/MilestoneTimelineView'));
 const DomainKanbanView = lazy(() => import('./components/views/DomainKanbanView'));
 
 function AppContent() {
@@ -127,8 +128,8 @@ function AppContent() {
         <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
       </div>
 
-      {/* 필터 패널 */}
-      {showFilter && (
+      {/* 필터 패널 (milestone-timeline은 자체 필터를 사용하므로 전역 필터 숨김) */}
+      {showFilter && activeTab !== 'milestone-timeline' && (
         <div className="px-6 pt-4">
           <FilterPanel activeTab={activeTab} />
         </div>
@@ -139,6 +140,7 @@ function AppContent() {
         <Suspense fallback={<LoadingSpinner message="뷰를 불러오는 중..." />}>
           {activeTab === 'summary' && <SummaryView />}
           {activeTab === 'sbf-task-id' && <SBFTaskIdView />}
+          {activeTab === 'milestone-timeline' && <MilestoneTimelineView />}
           {activeTab === 'domain-kanban' && <DomainKanbanView />}
           {activeTab === 'wbs-assignee' && <WBSAssigneeView />}
           {activeTab === 'sktb-assignee' && <SKTBAssigneeView />}
@@ -164,6 +166,7 @@ function App() {
 }
 
 export default App;
+
 
 
 

@@ -1,6 +1,7 @@
 ﻿import { useMemo, useState } from 'react';
 import { useSbfAnalysis } from '../../context/SbfAnalysisContext';
 import type { SbfTicket } from '../../core/sbf/types';
+import { resolveColumn, getColumnHeaderBg } from '../../core/sbf/milestoneColors';
 
 // ===== 칸반 컬럼 정의 =====
 
@@ -14,35 +15,6 @@ const KANBAN_COLUMNS = [
   { id: 'sb_v10', label: 'SB v1.0' },
   { id: 'figma', label: 'Figma' },
 ] as const;
-
-const MILESTONE_TO_COLUMN: Record<string, string> = {
-  'Flow 초안': 'flow_draft',
-  'Flow 상세': 'flow_detail',
-  'Flow 상세보완': 'flow_supplement',
-  'SB v0.2': 'sb_v02',
-  'SB v0.8': 'sb_v08',
-  'SB v1.0': 'sb_v10',
-  'Figma': 'figma',
-};
-
-const REVISE_MAPPING: Record<string, string> = {
-  'Flow Revise': 'flow_supplement',
-  'SB Revise': 'sb_v10',
-  'Figma Revise': 'figma',
-};
-
-// Milestone 우선 배치
-function getColumnForTicket(ticket: SbfTicket): { columnId: string; isRevise: boolean } {
-  const reviseMapped = REVISE_MAPPING[ticket.milestone.standardName];
-  if (reviseMapped) return { columnId: reviseMapped, isRevise: true };
-
-  const columnId = MILESTONE_TO_COLUMN[ticket.milestone.standardName];
-  if (columnId) return { columnId, isRevise: false };
-
-  if (['대기', '향후계획', '일정미지정'].includes(ticket.sbfAnalysisStatus)) return { columnId: 'waiting', isRevise: false };
-
-  return { columnId: 'waiting', isRevise: false };
-}
 
 // ===== Types =====
 
@@ -144,21 +116,7 @@ function FilterPanel({
   );
 }
 
-// ===== Column Header Color =====
-
-function getColumnHeaderBg(columnId: string): string {
-  switch (columnId) {
-    case 'waiting': return 'bg-gray-100 border-b-gray-400';
-    case 'flow_draft':
-    case 'flow_detail':
-    case 'flow_supplement': return 'bg-purple-50 border-b-purple-400';
-    case 'sb_v02':
-    case 'sb_v08':
-    case 'sb_v10': return 'bg-orange-50 border-b-orange-400';
-    case 'figma': return 'bg-green-50 border-b-green-400';
-    default: return 'bg-gray-100 border-b-gray-400';
-  }
-}
+// ===== Card Active Border Color (칸반 전용) =====
 
 function getCardActiveBorderColor(columnId: string): string {
   switch (columnId) {
@@ -430,7 +388,7 @@ export default function DomainKanbanView() {
             columns.set(col.id, []);
           }
           for (const ticket of tickets) {
-            const { columnId, isRevise } = getColumnForTicket(ticket);
+            const { columnId, isRevise } = resolveColumn(ticket.milestone.standardName, ticket.sbfAnalysisStatus);
             const arr = columns.get(columnId);
             if (arr) {
               arr.push({ ticket, columnId, isRevise });
