@@ -15,7 +15,7 @@ import type { SbfTicket } from '../../../core/sbf/types';
 /**
  * 간트 막대 한 개의 높이(px). TaskIdRow에서 행 높이 계산에 재사용한다.
  */
-export const BAR_HEIGHT = 40;
+export const BAR_HEIGHT = 24;
 
 /**
  * 레인(가로 줄) 사이 세로 간격(px). TaskIdRow에서 재사용한다.
@@ -50,7 +50,8 @@ export function GanttBar({ placed, scale, onHover, onLeave, onSelect }: GanttBar
   );
   const top = placed.laneIndex * (BAR_HEIGHT + LANE_GAP);
   const colorClass = getBarColorClass(bar.columnId);
-  const status = ticket.sbfAnalysisStatus;
+  // 배지는 엑셀 원본 상태(originalStatus)를 그대로 표시한다. 빈값이면 계산된 분석상태로 폴백.
+  const status = ticket.originalStatus?.trim() || ticket.sbfAnalysisStatus;
 
   return (
     <div

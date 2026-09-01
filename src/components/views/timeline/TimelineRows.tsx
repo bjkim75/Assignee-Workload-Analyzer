@@ -121,10 +121,10 @@ export function TaskIdRowView({ row, scale, leftColWidth, onHover, onLeave, onSe
                 key={`${b.ticket.id}|${b.ticket.milestone.standardName}|${ui}`}
                 onMouseEnter={(e) => onHover(buildTooltipModel(b.ticket), e)}
                 onMouseLeave={onLeave}
-                className={`shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold ${getStatusBadgeStyle(b.ticket.sbfAnalysisStatus)}`}
+                className={`shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold ${getStatusBadgeStyle(b.ticket.originalStatus?.trim() || b.ticket.sbfAnalysisStatus)}`}
                 title={b.ticket.milestone.standardName}
               >
-                {b.ticket.sbfAnalysisStatus} · {b.ticket.milestone.standardName}
+                {(b.ticket.originalStatus?.trim() || b.ticket.sbfAnalysisStatus)} · {b.ticket.milestone.standardName}
               </button>
             ))}
           </div>

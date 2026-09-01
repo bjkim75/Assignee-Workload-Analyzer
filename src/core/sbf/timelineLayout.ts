@@ -132,7 +132,7 @@ export interface TooltipModel {
 export const PADDING_DAYS = 3;
 
 /** 주 단위 기본 스케일 (px/day) */
-export const PX_PER_DAY_WEEK = 12;
+export const PX_PER_DAY_WEEK = 10;
 
 /** 월 단위 기본 스케일 (px/day) */
 export const PX_PER_DAY_MONTH = 4;

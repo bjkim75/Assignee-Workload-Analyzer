@@ -116,6 +116,13 @@ export function getStatusBadgeStyle(status: string): string {
     case '제외': return 'bg-red-100 text-red-600';
     case '날짜검증필요': return 'bg-pink-100 text-pink-600';
     case '일정미지정': return 'bg-slate-200 text-slate-600';
+    // ===== 엑셀 원본 상태 표시용 색상 (타임라인 배지 원본값 표시) =====
+    case '검수완료': return 'bg-indigo-100 text-indigo-600';
+    case '작업완료': return 'bg-teal-100 text-teal-700';
+    case '현장대리인검토완료': return 'bg-sky-100 text-sky-700';
+    case '제외검토중': return 'bg-orange-100 text-orange-700';
+    case '일정변경중': return 'bg-amber-100 text-amber-700';
+    case '취소': return 'bg-gray-300 text-gray-700';
     default: return 'bg-gray-100 text-gray-500';
   }
 }
