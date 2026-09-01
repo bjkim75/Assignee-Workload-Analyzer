@@ -1,7 +1,7 @@
 ﻿import { useMemo, useState } from 'react';
 import { useSbfAnalysis } from '../../context/SbfAnalysisContext';
 import type { SbfTicket } from '../../core/sbf/types';
-import { resolveColumn, getColumnHeaderBg } from '../../core/sbf/milestoneColors';
+import { resolveColumn, getColumnHeaderBg, getStatusBadgeStyle } from '../../core/sbf/milestoneColors';
 
 // ===== 칸반 컬럼 정의 =====
 
@@ -52,7 +52,7 @@ const EMPTY_FILTER: FilterState = {
 interface StatusFilterChip {
   id: string;
   label: string;
-  type: 'status' | 'milestone';
+  type: 'originalStatus' | 'milestone';
   matchValue: string;
   defaultOn: boolean;
   colorOn: string;
@@ -60,16 +60,30 @@ interface StatusFilterChip {
 }
 
 const STATUS_FILTER_CHIPS: StatusFilterChip[] = [
-  { id: 'in_progress', label: '진행중', type: 'status', matchValue: '진행중', defaultOn: true, colorOn: 'bg-green-500 text-white', colorOff: 'bg-white text-green-700 border-green-300' },
-  { id: 'waiting', label: '대기', type: 'status', matchValue: '대기', defaultOn: true, colorOn: 'bg-gray-500 text-white', colorOff: 'bg-white text-gray-600 border-gray-300' },
-  { id: 'completed', label: '최종완료', type: 'status', matchValue: '최종완료', defaultOn: false, colorOn: 'bg-blue-500 text-white', colorOff: 'bg-white text-blue-600 border-blue-300' },
-  { id: 'excluded', label: '제외', type: 'status', matchValue: '제외', defaultOn: false, colorOn: 'bg-red-500 text-white', colorOff: 'bg-white text-red-600 border-red-300' },
+  // ----- 상태(엑셀 원본) -----
+  { id: 'in_progress', label: '진행중', type: 'originalStatus', matchValue: '진행중', defaultOn: true, colorOn: 'bg-green-500 text-white', colorOff: 'bg-white text-green-700 border-green-300' },
+  { id: 'waiting', label: '대기', type: 'originalStatus', matchValue: '대기', defaultOn: true, colorOn: 'bg-gray-500 text-white', colorOff: 'bg-white text-gray-600 border-gray-300' },
+  { id: 'completed', label: '최종완료', type: 'originalStatus', matchValue: '최종완료', defaultOn: false, colorOn: 'bg-blue-500 text-white', colorOff: 'bg-white text-blue-600 border-blue-300' },
+  { id: 'excluded', label: '제외', type: 'originalStatus', matchValue: '제외', defaultOn: false, colorOn: 'bg-red-500 text-white', colorOff: 'bg-white text-red-600 border-red-300' },
+  { id: 'inspection_done', label: '검수완료', type: 'originalStatus', matchValue: '검수완료', defaultOn: false, colorOn: 'bg-indigo-500 text-white', colorOff: 'bg-white text-indigo-600 border-indigo-300' },
+  { id: 'work_done', label: '작업완료', type: 'originalStatus', matchValue: '작업완료', defaultOn: false, colorOn: 'bg-teal-500 text-white', colorOff: 'bg-white text-teal-700 border-teal-300' },
+  { id: 'site_review_done', label: '현장대리인검토완료', type: 'originalStatus', matchValue: '현장대리인검토완료', defaultOn: false, colorOn: 'bg-sky-500 text-white', colorOff: 'bg-white text-sky-700 border-sky-300' },
+  { id: 'exclusion_review', label: '제외검토중', type: 'originalStatus', matchValue: '제외검토중', defaultOn: false, colorOn: 'bg-orange-400 text-white', colorOff: 'bg-white text-orange-700 border-orange-300' },
+  { id: 'schedule_changing', label: '일정변경중', type: 'originalStatus', matchValue: '일정변경중', defaultOn: false, colorOn: 'bg-amber-500 text-white', colorOff: 'bg-white text-amber-700 border-amber-300' },
+  { id: 'cancelled', label: '취소', type: 'originalStatus', matchValue: '취소', defaultOn: false, colorOn: 'bg-gray-600 text-white', colorOff: 'bg-white text-gray-700 border-gray-400' },
+  // ----- Milestone(Revise) -----
   { id: 'flow_revise', label: 'Flow Revise', type: 'milestone', matchValue: 'Flow Revise', defaultOn: false, colorOn: 'bg-orange-500 text-white', colorOff: 'bg-white text-orange-700 border-orange-300' },
   { id: 'sb_revise', label: 'SB Revise', type: 'milestone', matchValue: 'SB Revise', defaultOn: false, colorOn: 'bg-orange-500 text-white', colorOff: 'bg-white text-orange-700 border-orange-300' },
   { id: 'figma_revise', label: 'Figma Revise', type: 'milestone', matchValue: 'Figma Revise', defaultOn: false, colorOn: 'bg-orange-500 text-white', colorOff: 'bg-white text-orange-700 border-orange-300' },
 ];
 
 const DEFAULT_ACTIVE_CHIPS = new Set(STATUS_FILTER_CHIPS.filter(c => c.defaultOn).map(c => c.id));
+
+/** 필터 칩 그룹 정의 (렌더링 순서/라벨). 모든 상태는 엑셀 원본 기준으로 매칭하며, 상태와 Milestone을 분리 표시한다. */
+const CHIP_GROUPS: { key: string; label: string; type: StatusFilterChip['type'] }[] = [
+  { key: 'status', label: '상태(엑셀)', type: 'originalStatus' },
+  { key: 'milestone', label: 'Milestone', type: 'milestone' },
+];
 
 // ===== Filter Panel =====
 
@@ -132,20 +146,7 @@ function getCardActiveBorderColor(columnId: string): string {
   }
 }
 
-// ===== Status Badge Style =====
-
-function getStatusBadgeStyle(status: string): string {
-  switch (status) {
-    case '최종완료': return 'bg-blue-100 text-blue-600';
-    case '진행중': return 'bg-green-100 text-green-700';
-    case '대기': return 'bg-gray-200 text-gray-600';
-    case '향후계획': return 'bg-yellow-100 text-yellow-700';
-    case '제외': return 'bg-red-100 text-red-600';
-    case '날짜검증필요': return 'bg-pink-100 text-pink-600';
-    case '일정미지정': return 'bg-slate-200 text-slate-600';
-    default: return 'bg-gray-100 text-gray-500';
-  }
-}
+// ===== Status Badge Style: 공용 함수(milestoneColors) 사용 =====
 
 // ===== Kanban Card =====
 
@@ -193,8 +194,8 @@ function KanbanCard({
             {ticket.milestone.standardName}
           </span>
         )}
-        <span className={`rounded px-1 py-0.5 text-[10px] font-semibold ${getStatusBadgeStyle(ticket.sbfAnalysisStatus)}`}>
-          {ticket.sbfAnalysisStatus}
+        <span className={`rounded px-1 py-0.5 text-[10px] font-semibold ${getStatusBadgeStyle(ticket.originalStatus?.trim() || ticket.sbfAnalysisStatus)}`}>
+          {ticket.originalStatus?.trim() || ticket.sbfAnalysisStatus}
         </span>
         <span className={`truncate ${isCompleted || isExcluded ? 'text-gray-400' : 'text-gray-700'}`}>
           {ticket.jiraKey || ticket.id}
@@ -324,7 +325,7 @@ export default function DomainKanbanView() {
 
     for (const chip of STATUS_FILTER_CHIPS) {
       if (!activeChips.has(chip.id)) continue;
-      if (chip.type === 'status' && ticket.sbfAnalysisStatus === chip.matchValue) return true;
+      if (chip.type === 'originalStatus' && (ticket.originalStatus?.trim() || ticket.sbfAnalysisStatus) === chip.matchValue) return true;
       if (chip.type === 'milestone' && ticket.milestone.standardName === chip.matchValue) return true;
     }
     return false;
@@ -472,7 +473,7 @@ export default function DomainKanbanView() {
           {domainGroups.length}개 도메인, 총 {totalTickets}건
         </p>
 
-        {/* 전체 펼치기/닫기 + 상태 필터 */}
+        {/* 전체 펼치기/닫기 */}
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -488,18 +489,26 @@ export default function DomainKanbanView() {
           >
             전체 닫기
           </button>
-          <span className="mx-1 text-gray-300">|</span>
-          {STATUS_FILTER_CHIPS.map((chip) => (
-            <button
-              key={chip.id}
-              type="button"
-              onClick={() => toggleChip(chip.id)}
-              className={`rounded border px-3 py-1 text-sm font-medium transition-colors ${
-                activeChips.has(chip.id) ? chip.colorOn : chip.colorOff
-              }`}
-            >
-              {chip.label}
-            </button>
+        </div>
+
+        {/* 필터 칩: 그룹별로 구분 (상태 / 원본 상태 / Milestone) */}
+        <div className="flex flex-col gap-1.5 rounded-md border border-gray-200 bg-gray-50/60 p-2">
+          {CHIP_GROUPS.map((grp) => (
+            <div key={grp.key} className="flex flex-wrap items-center gap-1.5">
+              <span className="w-24 shrink-0 text-xs font-semibold text-gray-500">{grp.label}</span>
+              {STATUS_FILTER_CHIPS.filter((c) => c.type === grp.type).map((chip) => (
+                <button
+                  key={chip.id}
+                  type="button"
+                  onClick={() => toggleChip(chip.id)}
+                  className={`rounded border px-3 py-1 text-sm font-medium transition-colors ${
+                    activeChips.has(chip.id) ? chip.colorOn : chip.colorOff
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
           ))}
         </div>
 

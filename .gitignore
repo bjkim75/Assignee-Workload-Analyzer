@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# 분석용 데이터 파일 (리포지토리에 포함하지 않음)
+*.xls
+*.xlsx
+~$*
+
+# 회의/산출물 HTML
+track2-*.html
