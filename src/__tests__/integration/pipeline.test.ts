@@ -36,7 +36,7 @@ function makeRow(overrides: Record<string, unknown> = {}): Record<string, unknow
     '[N]SKT/B점검일': undefined,
     '[N]WBS 담당자': '홍길동',
     '[N]SKT/B 담당자': '김철수',
-    '[N]SBF_도메인': 'BSS',
+    '[N]모듈명': 'BSS',
     '[N]SBF_업무ID/명': 'SBF-001',
     '[N]WBS Level6': 'Track A',
     '[N]WBS Level7': 'Level7-1',
@@ -118,7 +118,7 @@ function runFullPipeline(rows: Record<string, unknown>[], fileName = 'test.xlsx'
       inspectionDate: normalized.inspectionDate,
       wbsAssignee: normalized.wbsAssignee,
       sktbAssignee: normalized.sktbAssignee,
-      sbfDomain: normalized.sbfDomain,
+      sbfModule: normalized.sbfModule,
       sbfTaskId: normalized.sbfTaskId,
       track: classification.taskType === '상위기획' ? '미지정' : normalized.track,
       taskDescription: classification.taskType === '상위기획' ? normalized.track : '',
@@ -175,7 +175,7 @@ function emptyFilter(): FilterState {
     analysisStatuses: [],
     wbsAssignees: [],
     sktbAssignees: [],
-    sbfDomains: [],
+    sbfModules: [],
     sbfTaskIds: [],
     tracks: [],
     wbsLevel7s: [],
@@ -200,6 +200,35 @@ describe('통합 테스트: 전체 분석 파이프라인', () => {
       expect(result.metadata.targetRows).toBe(3);
       expect(result.metadata.analyzedTickets).toBe(3);
       expect(result.metadata.excludedRows).toBe(0);
+    });
+
+    it('[N]모듈명 값이 파이프라인 끝까지 sbfModule로 전파된다', () => {
+      const rows = [
+        makeRow({ '[N]모듈명': '[T기획]CVM' }),
+        makeRow({ '요약': '[1.1.3.1] 업무 Flow 작업', '[N]모듈명': '[T기획]상담' }),
+        makeRow({ '요약': '[1.1.3.11] SB 작업', '[N]모듈명': '  [T기획]데이터  ' }), // trim 확인
+      ];
+
+      const result = runFullPipeline(rows);
+
+      expect(result.tickets).toHaveLength(3);
+      expect(result.tickets[0].sbfModule).toBe('[T기획]CVM');
+      expect(result.tickets[1].sbfModule).toBe('[T기획]상담');
+      // 앞뒤 공백은 정규화 단계에서 제거된다
+      expect(result.tickets[2].sbfModule).toBe('[T기획]데이터');
+    });
+
+    it('[N]모듈명 값이 비어 있으면 sbfModule이 빈 문자열로 저장된다', () => {
+      const rows = [
+        makeRow({ '[N]모듈명': '' }),
+        makeRow({ '요약': '[1.1.3.1] 업무 Flow 작업', '[N]모듈명': '   ' }),
+      ];
+
+      const result = runFullPipeline(rows);
+
+      // 빈/공백 값은 파서에서 ''로 저장되고 그룹핑 지점에서 '미지정'으로 정규화된다
+      expect(result.tickets[0].sbfModule).toBe('');
+      expect(result.tickets[1].sbfModule).toBe('');
     });
 
     it('진척집계대상 Y인 행만 분석 대상에 포함한다', () => {
@@ -641,6 +670,10 @@ describe('통합 테스트: 오류 파일 처리', () => {
       expect(validation.error.details).toContain('키');
       expect(validation.error.details).toContain('[N]진척집계대상');
       expect(validation.error.details).toContain('[N]SKT/B점검일');
+      // 모듈명은 필수 컬럼이므로 누락 목록에 포함된다
+      expect(validation.error.details).toContain('[N]모듈명');
+      // SBF_도메인은 더 이상 필수 컬럼이 아니므로 누락 목록에 없다
+      expect(validation.error.details).not.toContain('[N]SBF_도메인');
     }
   });
 

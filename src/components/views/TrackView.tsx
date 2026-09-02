@@ -284,9 +284,9 @@ export default function TrackView() {
       tickets = tickets.filter((t) => filters.sktbAssignees.includes(t.sktbAssignee));
     }
 
-    // sbfDomains 필터
-    if (filters.sbfDomains.length > 0) {
-      tickets = tickets.filter((t) => filters.sbfDomains.includes(t.sbfDomain));
+    // sbfModules 필터
+    if (filters.sbfModules.length > 0) {
+      tickets = tickets.filter((t) => filters.sbfModules.includes(t.sbfModule));
     }
 
     // sbfTaskIds 필터

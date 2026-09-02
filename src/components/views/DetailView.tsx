@@ -154,8 +154,8 @@ export default function DetailView() {
         },
       },
       {
-        accessorKey: 'sbfDomain',
-        header: 'SBF_도메인',
+        accessorKey: 'sbfModule',
+        header: '모듈명',
         size: 120,
         cell: (info) => (info.getValue() as string) || '-',
       },

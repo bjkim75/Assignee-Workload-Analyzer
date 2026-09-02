@@ -46,7 +46,7 @@ export default function MilestoneTimelineView() {
   // 탭별 독립 상태 (전역 공유 안 함)
   const [filter, setFilter] = useState<TimelineFilter>(EMPTY_FILTER);
   const [unit, setUnit] = useState<TimeUnit>('week'); // 기본 주 단위 (R5.2)
-  const [groupByDomain, setGroupByDomain] = useState(false); // 기본: 분과 그룹 해제 (R3.4)
+  const [groupByModule, setGroupByModule] = useState(false); // 기본: 분과 그룹 해제 (R3.4)
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [selectedTicket, setSelectedTicket] = useState<SbfTicket | null>(null);
 
@@ -56,8 +56,8 @@ export default function MilestoneTimelineView() {
     [taskIdGroups, filter],
   );
   const tree = useMemo(
-    () => buildTimelineHierarchy(filtered, { groupByDomain }),
-    [filtered, groupByDomain],
+    () => buildTimelineHierarchy(filtered, { groupByModule }),
+    [filtered, groupByModule],
   );
   const scale = useMemo(() => computeTimeScale(tree, unit), [tree, unit]);
 
@@ -72,13 +72,13 @@ export default function MilestoneTimelineView() {
   // 전체 닫기: 모든 그룹 키 수집 후 collapsed에 채우기 (R3.5)
   // 키 형식은 TimelineRows.tsx와 일치해야 함:
   //   Track 키   `track:${track.track}`
-  //   도메인 키   `domain:${track.track}/${domain.domain}`
+  //   모듈 키   `module:${track.track}/${module.module}`
   const handleCollapseAll = () => {
     const keys = new Set<string>();
     for (const track of tree.tracks) {
       keys.add(`track:${track.track}`);
-      for (const domain of track.domains) {
-        keys.add(`domain:${track.track}/${domain.domain}`);
+      for (const module of track.modules) {
+        keys.add(`module:${track.track}/${module.module}`);
       }
     }
     setCollapsed(keys);
@@ -187,8 +187,8 @@ export default function MilestoneTimelineView() {
         <TimelineToolbar
           onExpandAll={handleExpandAll}
           onCollapseAll={handleCollapseAll}
-          groupByDomain={groupByDomain}
-          onToggleGroupByDomain={() => setGroupByDomain((v) => !v)}
+          groupByModule={groupByModule}
+          onToggleGroupByModule={() => setGroupByModule((v) => !v)}
           unit={unit}
           onUnitChange={setUnit}
         />
@@ -278,7 +278,7 @@ export default function MilestoneTimelineView() {
                   track={track}
                   scale={scale}
                   leftColWidth={LEFT_COL_WIDTH}
-                  groupByDomain={groupByDomain}
+                  groupByModule={groupByModule}
                   collapsedKeys={collapsed}
                   onToggle={handleToggle}
                   onHover={handleHover}

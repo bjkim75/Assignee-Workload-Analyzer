@@ -56,7 +56,7 @@ describe('allocateTicket', () => {
       inspectionDate: null,
       wbsAssignee: '홍길동',
       sktbAssignee: '김철수',
-      sbfDomain: 'BSS',
+      sbfModule: 'BSS',
       sbfTaskId: 'SBF-001',
       track: 'Track A',
       taskDescription: '',

@@ -1,7 +1,7 @@
 ﻿import { useMemo } from 'react';
 import type {
   TaskIdRow,
-  DomainGroup,
+  ModuleGroup,
   TrackGroup,
   TimeScale,
   TooltipModel,
@@ -14,9 +14,9 @@ import type { SbfTicket } from '../../../core/sbf/types';
 // ============================================================
 // Milestone Timeline - 행/그룹 컴포넌트 (Task 8.4)
 //
-// 이름 충돌 주의: timelineLayout.ts에 동명의 "타입"(TaskIdRow/DomainGroup/
+// 이름 충돌 주의: timelineLayout.ts에 동명의 "타입"(TaskIdRow/ModuleGroup/
 // TrackGroup)이 있으므로, 여기서 정의하는 "React 컴포넌트"는
-// TaskIdRowView / DomainGroupView / TrackGroupView 로 명명한다.
+// TaskIdRowView / ModuleGroupView / TrackGroupView 로 명명한다.
 // (타입은 그대로 import 하여 props 타입으로 사용)
 //
 // 날짜→픽셀 변환은 GanttBar/packLanes가 담당하며, 여기서는 조립만 한다.
@@ -135,11 +135,11 @@ export function TaskIdRowView({ row, scale, leftColWidth, onHover, onLeave, onSe
 }
 
 // ============================================================
-// DomainGroupView: 도메인 헤더 + 하위 행 (R3.4)
+// ModuleGroupView: 모듈 헤더 + 하위 행 (R3.4)
 // ============================================================
 
-interface DomainGroupViewProps {
-  group: DomainGroup;
+interface ModuleGroupViewProps {
+  group: ModuleGroup;
   scale: TimeScale;
   leftColWidth: number;
   /** true면 하위 행을 렌더하지 않는다(lazy, R13.3) */
@@ -151,11 +151,11 @@ interface DomainGroupViewProps {
 }
 
 /**
- * 도메인 그룹.
- *   - 헤더 행: 도메인명 + 업무 ID 건수, 접기/펼치기 토글(▶/▼). 좌측 sticky.
+ * 모듈 그룹.
+ *   - 헤더 행: 모듈명 + 업무 ID 건수, 접기/펼치기 토글(▶/▼). 좌측 sticky.
  *   - collapsed=false면 group.rows를 TaskIdRowView로 렌더, collapsed=true면 미렌더.
  */
-export function DomainGroupView({
+export function ModuleGroupView({
   group,
   scale,
   leftColWidth,
@@ -164,7 +164,7 @@ export function DomainGroupView({
   onHover,
   onLeave,
   onSelect,
-}: DomainGroupViewProps) {
+}: ModuleGroupViewProps) {
   return (
     <div>
       <div className="flex border-b border-gray-200 bg-gray-50" style={{ width: leftColWidth + scale.totalWidth }}>
@@ -176,7 +176,7 @@ export function DomainGroupView({
           aria-expanded={!collapsed}
         >
           <span className="w-3 shrink-0 text-gray-400">{collapsed ? '▶' : '▼'}</span>
-          <span className="truncate">{group.domain}</span>
+          <span className="truncate">{group.module}</span>
           <span className="shrink-0 text-gray-400">({group.taskCount})</span>
         </button>
         <div className="flex-shrink-0" style={{ width: scale.totalWidth }} />
@@ -185,7 +185,7 @@ export function DomainGroupView({
       {!collapsed &&
         group.rows.map((row) => (
           <TaskIdRowView
-            key={`${row.track}/${row.domain}/${row.taskId}`}
+            key={`${row.track}/${row.module}/${row.taskId}`}
             row={row}
             scale={scale}
             leftColWidth={leftColWidth}
@@ -199,16 +199,16 @@ export function DomainGroupView({
 }
 
 // ============================================================
-// TrackGroupView: Track 헤더 + (도메인 그룹 | 평면 행) (R3.2/R3.3/R3.4/R3.5)
+// TrackGroupView: Track 헤더 + (모듈 그룹 | 평면 행) (R3.2/R3.3/R3.4/R3.5)
 // ============================================================
 
 interface TrackGroupViewProps {
   track: TrackGroup;
   scale: TimeScale;
   leftColWidth: number;
-  /** true면 도메인 그룹으로, false면 도메인 헤더 없이 평면 행으로 렌더 */
-  groupByDomain: boolean;
-  /** 접힘 상태 키 집합. Track 키 `track:${track}`, 도메인 키 `domain:${track}/${domain}` */
+  /** true면 모듈 그룹으로, false면 모듈 헤더 없이 평면 행으로 렌더 */
+  groupByModule: boolean;
+  /** 접힘 상태 키 집합. Track 키 `track:${track}`, 모듈 키 `module:${track}/${module}` */
   collapsedKeys: Set<string>;
   onToggle: (key: string) => void;
   onHover: OnHover;
@@ -221,9 +221,9 @@ function trackKey(track: string): string {
   return `track:${track}`;
 }
 
-/** 도메인 접힘 키 */
-function domainKey(track: string, domain: string): string {
-  return `domain:${track}/${domain}`;
+/** 모듈 접힘 키 */
+function moduleKey(track: string, module: string): string {
+  return `module:${track}/${module}`;
 }
 
 /**
@@ -231,14 +231,14 @@ function domainKey(track: string, domain: string): string {
  *   - 헤더 행: Track명 + 기간(`start ~ end`, period 없으면 '-'), 접기/펼치기 토글. 좌측 sticky.
  *   - Track이 접혀 있으면 하위 미렌더(lazy, R13.3).
  *   - 펼쳐진 경우:
- *       groupByDomain=true  → track.domains를 DomainGroupView로 렌더(각 도메인 collapse는 collapsedKeys로 관리)
- *       groupByDomain=false → track.rows를 TaskIdRowView로 직접 나열(도메인 헤더 없음)
+ *       groupByModule=true  → track.modules를 ModuleGroupView로 렌더(각 모듈 collapse는 collapsedKeys로 관리)
+ *       groupByModule=false → track.rows를 TaskIdRowView로 직접 나열(모듈 헤더 없음)
  */
 export function TrackGroupView({
   track,
   scale,
   leftColWidth,
-  groupByDomain,
+  groupByModule,
   collapsedKeys,
   onToggle,
   onHover,
@@ -267,17 +267,17 @@ export function TrackGroupView({
       </div>
 
       {!trackCollapsed &&
-        (groupByDomain
-          ? track.domains.map((domain) => {
-              const dKey = domainKey(track.track, domain.domain);
+        (groupByModule
+          ? track.modules.map((module) => {
+              const mKey = moduleKey(track.track, module.module);
               return (
-                <DomainGroupView
-                  key={dKey}
-                  group={domain}
+                <ModuleGroupView
+                  key={mKey}
+                  group={module}
                   scale={scale}
                   leftColWidth={leftColWidth}
-                  collapsed={collapsedKeys.has(dKey)}
-                  onToggle={() => onToggle(dKey)}
+                  collapsed={collapsedKeys.has(mKey)}
+                  onToggle={() => onToggle(mKey)}
                   onHover={onHover}
                   onLeave={onLeave}
               onSelect={onSelect}
@@ -286,7 +286,7 @@ export function TrackGroupView({
             })
           : track.rows.map((row) => (
               <TaskIdRowView
-                key={`${row.track}/${row.domain}/${row.taskId}`}
+                key={`${row.track}/${row.module}/${row.taskId}`}
                 row={row}
                 scale={scale}
                 leftColWidth={leftColWidth}

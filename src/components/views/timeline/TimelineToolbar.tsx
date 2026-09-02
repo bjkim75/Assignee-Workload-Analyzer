@@ -5,8 +5,8 @@ import type { TimeUnit } from '../../../core/sbf/timelineLayout';
 interface TimelineToolbarProps {
   onExpandAll: () => void;
   onCollapseAll: () => void;
-  groupByDomain: boolean;
-  onToggleGroupByDomain: () => void;
+  groupByModule: boolean;
+  onToggleGroupByModule: () => void;
   unit: TimeUnit;
   onUnitChange: (u: TimeUnit) => void;
 }
@@ -22,8 +22,8 @@ interface TimelineToolbarProps {
 export function TimelineToolbar({
   onExpandAll,
   onCollapseAll,
-  groupByDomain,
-  onToggleGroupByDomain,
+  groupByModule,
+  onToggleGroupByModule,
   unit,
   onUnitChange,
 }: TimelineToolbarProps) {
@@ -50,15 +50,15 @@ export function TimelineToolbar({
       {/* 분과 그룹 해제 토글 */}
       <button
         type="button"
-        onClick={onToggleGroupByDomain}
-        aria-pressed={!groupByDomain}
+        onClick={onToggleGroupByModule}
+        aria-pressed={!groupByModule}
         className={`rounded border px-3 py-1 text-sm font-medium transition-colors ${
-          groupByDomain
+          groupByModule
             ? 'border-gray-300 text-gray-700 hover:bg-gray-50'
             : 'border-blue-400 bg-blue-50 text-blue-700'
         }`}
       >
-        {groupByDomain ? '분과 그룹 해제' : '분과 그룹 사용'}
+        {groupByModule ? '분과 그룹 해제' : '분과 그룹 사용'}
       </button>
 
       <span className="mx-1 text-gray-300">|</span>

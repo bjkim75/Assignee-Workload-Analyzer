@@ -128,7 +128,7 @@ function TaskIdListTable({
       size: 80,
       cell: ({ getValue }) => idTypeLabel(getValue() as IdType),
     },
-    { accessorKey: 'domain', header: '도메인', size: 100 },
+    { accessorKey: 'module', header: '모듈명', size: 100 },
     {
       id: 'track',
       header: 'Track',
@@ -190,7 +190,7 @@ function TaskIdListTable({
           type="text"
           value={globalFilter}
           onChange={(e) => setGlobalFilter(e.target.value)}
-          placeholder="업무 ID, 업무명, 도메인 검색..."
+          placeholder="업무 ID, 업무명, 모듈명 검색..."
           className="w-full max-w-sm rounded-md border border-gray-300 px-3 py-1.5 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
         />
       </div>
@@ -272,8 +272,8 @@ function TaskIdKpiSummary({ group }: { group: TaskIdGroup }) {
           <p className="text-sm text-gray-700">{idTypeLabel(group.idType)}</p>
         </div>
         <div>
-          <span className="text-xs text-gray-500">도메인</span>
-          <p className="text-sm text-gray-700">{group.domain || '-'}</p>
+          <span className="text-xs text-gray-500">모듈명</span>
+          <p className="text-sm text-gray-700">{group.module || '-'}</p>
         </div>
         <div>
           <span className="text-xs text-gray-500">Track</span>
@@ -750,7 +750,7 @@ const WARNING_TYPE_LABELS: Record<WarningType, string> = {
   milestone_reversal: '단계 역전',
   duplicate_jira_key: '중복 Jira Key',
   multi_track: '다중 Track',
-  multi_domain: '다중 도메인',
+  multi_module: '다중 모듈',
   unclassified_milestone: 'Milestone 분류 불가',
   excluded_with_inspection: '제외+점검일 존재',
   missing_jira_key: 'Jira Key 누락',

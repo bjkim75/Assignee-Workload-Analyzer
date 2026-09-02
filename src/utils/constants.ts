@@ -12,7 +12,7 @@ export const REQUIRED_COLUMNS = [
   '[N]SKT/B점검일',
   '[N]WBS 담당자',
   '[N]SKT/B 담당자',
-  '[N]SBF_도메인',
+  '[N]모듈명',
   '[N]SBF_업무ID/명',
   '[N]WBS Level6',
   '[N]WBS Level7',
