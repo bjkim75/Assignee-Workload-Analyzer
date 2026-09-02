@@ -128,7 +128,7 @@ export interface NormalizedRow {
   inspectionDate: string | null;
   wbsAssignee: string;
   sktbAssignee: string;
-  sbfDomain: string;
+  sbfModule: string;
   sbfTaskId: string;
   track: string;
   wbsLevel7: string;
@@ -145,7 +145,7 @@ export function normalizeRow(row: Record<string, unknown>): NormalizedRow {
     inspectionDate: normalizeDate(row['[N]SKT/B점검일']),
     wbsAssignee: trimOrDefault(row['[N]WBS 담당자']),
     sktbAssignee: trimOrDefault(row['[N]SKT/B 담당자']),
-    sbfDomain: trimOrDefault(row['[N]SBF_도메인'], ''),
+    sbfModule: trimOrDefault(row['[N]모듈명'], ''),
     sbfTaskId: trimOrDefault(row['[N]SBF_업무ID/명'], ''),
     track: trimOrDefault(row['[N]WBS Level6']),
     wbsLevel7: trimOrDefault(row['[N]WBS Level7'], ''),

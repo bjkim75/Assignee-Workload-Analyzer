@@ -32,8 +32,8 @@ export interface TaskIdRow {
   taskId: string;
   taskName: string;
   currentMilestone: string | null;
-  /** 그룹 해제 시 행 라벨 병기용 도메인 */
-  domain: string;
+  /** 그룹 해제 시 행 라벨 병기용 모듈 */
+  module: string;
   /** 이 행이 속한 Track */
   track: string;
   /** 이 Track에 속한 막대만 (계획일정 있는 티켓) */
@@ -45,9 +45,9 @@ export interface TaskIdRow {
   reviseTracks: string[];
 }
 
-/** 도메인 그룹 */
-export interface DomainGroup {
-  domain: string;
+/** 모듈 그룹 */
+export interface ModuleGroup {
+  module: string;
   taskCount: number;
   rows: TaskIdRow[];
 }
@@ -57,8 +57,8 @@ export interface TrackGroup {
   track: string;
   /** 최소 계획시작일 ~ 최대 계획종료일, 유효 막대 없으면 null */
   period: { start: string; end: string } | null;
-  /** groupByDomain=false면 단일 '__flat__' 그룹에 전체 행 */
-  domains: DomainGroup[];
+  /** groupByModule=false면 단일 '__flat__' 그룹에 전체 행 */
+  modules: ModuleGroup[];
   /** 그룹 해제 시 평면 행 목록 */
   rows: TaskIdRow[];
 }
@@ -336,37 +336,37 @@ export function computeTrackPeriod(rows: TaskIdRow[]): { start: string; end: str
 }
 
 /**
- * 도메인명 선두 숫자를 추출한다. 없으면 null.
+ * 모듈명 선두 숫자를 추출한다. 없으면 null.
  * 예: '3.판매' → 3, '[2]주문' → 2, '판매' → null
  */
-function leadingDomainNumber(domain: string): number | null {
-  const m = domain.match(/\d+/);
+function leadingModuleNumber(module: string): number | null {
+  const m = module.match(/\d+/);
   if (!m) return null;
   const n = Number(m[0]);
   return Number.isNaN(n) ? null : n;
 }
 
 /**
- * 도메인 정렬 비교자 (Q4).
+ * 모듈 정렬 비교자 (Q4).
  *   - '미지정'은 항상 맨 뒤.
- *   - 선두 숫자가 있는 도메인은 숫자 오름차순 우선.
+ *   - 선두 숫자가 있는 모듈은 숫자 오름차순 우선.
  *   - 한쪽만 숫자가 있으면 숫자 있는 쪽이 앞.
  *   - 둘 다 숫자 없으면 문자열 localeCompare('ko').
  */
-function byDomainOrder(a: DomainGroup, b: DomainGroup): number {
-  if (a.domain === '미지정' && b.domain === '미지정') return 0;
-  if (a.domain === '미지정') return 1;
-  if (b.domain === '미지정') return -1;
+function byModuleOrder(a: ModuleGroup, b: ModuleGroup): number {
+  if (a.module === '미지정' && b.module === '미지정') return 0;
+  if (a.module === '미지정') return 1;
+  if (b.module === '미지정') return -1;
 
-  const na = leadingDomainNumber(a.domain);
-  const nb = leadingDomainNumber(b.domain);
+  const na = leadingModuleNumber(a.module);
+  const nb = leadingModuleNumber(b.module);
   if (na !== null && nb !== null) {
     if (na !== nb) return na - nb;
-    return a.domain.localeCompare(b.domain, 'ko');
+    return a.module.localeCompare(b.module, 'ko');
   }
   if (na !== null) return -1;
   if (nb !== null) return 1;
-  return a.domain.localeCompare(b.domain, 'ko');
+  return a.module.localeCompare(b.module, 'ko');
 }
 
 /**
@@ -382,7 +382,7 @@ function byTrackName(a: TrackGroup, b: TrackGroup): number {
 }
 
 /**
- * taskIdGroups를 Track → 도메인 → 업무 ID 3단 트리로 변환한다.
+ * taskIdGroups를 Track → 모듈 → 업무 ID 3단 트리로 변환한다.
  *
  * 동작(R3.1/R3.2/R3.3/R3.4/R4.2/R8.1, Property 1/2/3):
  *   - 각 그룹의 tickets를 Track별로 분할한다. 한 업무 ID가 여러 Track에 걸쳐 있으면
@@ -390,17 +390,17 @@ function byTrackName(a: TrackGroup, b: TrackGroup): number {
  *   - 각 Track의 티켓 중 hasValidPlanDates 통과분만 TimelineBar로 변환한다.
  *     (resolveColumn으로 columnId/isRevise, start/end는 원본 문자열 그대로, classifyBadge로 badge)
  *   - currentMilestone은 TaskIdGroup의 기존 판정값을 재사용한다(중복 구현 금지).
- *   - groupByDomain=true면 도메인별로 묶고, false면 '__flat__' 단일 키에 모은다.
- *   - 정렬: 업무 ID는 localeCompare('ko') 오름차순, 도메인은 byDomainOrder, Track은 byTrackName.
- *   - domain/track 빈 값은 '미지정'으로 정규화한다.
+ *   - groupByModule=true면 모듈별로 묶고, false면 '__flat__' 단일 키에 모은다.
+ *   - 정렬: 업무 ID는 localeCompare('ko') 오름차순, 모듈은 byModuleOrder, Track은 byTrackName.
+ *   - module/track 빈 값은 '미지정'으로 정규화한다.
  *
  * 날짜 원본 보존: bar.start/end는 planStartDate/planEndDate 원본 문자열 그대로 사용한다.
  */
 export function buildTimelineHierarchy(
   groups: TaskIdGroup[],
-  opts: { groupByDomain: boolean }
+  opts: { groupByModule: boolean }
 ): TimelineTree {
-  // 1. (track) → (domain key) → TaskIdRow[] 중첩 맵 구성
+  // 1. (track) → (module key) → TaskIdRow[] 중첩 맵 구성
   const trackMap = new Map<string, Map<string, TaskIdRow[]>>();
 
   for (const g of groups) {
@@ -447,12 +447,12 @@ export function buildTimelineHierarchy(
         }
       }
 
-      const domain = g.domain || '미지정';
+      const module = g.module || '미지정';
       const row: TaskIdRow = {
         taskId: g.taskId,
         taskName: g.taskName,
         currentMilestone: g.currentMilestone, // 기존 판정 재사용 (R4.2)
-        domain,
+        module,
         track,
         bars,
         unscheduled,
@@ -460,23 +460,23 @@ export function buildTimelineHierarchy(
       };
 
       if (!trackMap.has(track)) trackMap.set(track, new Map());
-      const domMap = trackMap.get(track)!;
-      const key = opts.groupByDomain ? domain : '__flat__';
-      if (!domMap.has(key)) domMap.set(key, []);
-      domMap.get(key)!.push(row);
+      const moduleMap = trackMap.get(track)!;
+      const key = opts.groupByModule ? module : '__flat__';
+      if (!moduleMap.has(key)) moduleMap.set(key, []);
+      moduleMap.get(key)!.push(row);
     }
   }
 
   // 2. 정렬 + 구조화
   const tracks: TrackGroup[] = [...trackMap.entries()]
-    .map(([track, domMap]) => {
-      const domains: DomainGroup[] = [...domMap.entries()].map(([domain, rows]) => {
+    .map(([track, moduleMap]) => {
+      const modules: ModuleGroup[] = [...moduleMap.entries()].map(([module, rows]) => {
         rows.sort((a, b) => a.taskId.localeCompare(b.taskId, 'ko')); // 업무 ID 순 (R3.1, Q5)
-        return { domain, taskCount: rows.length, rows };
+        return { module, taskCount: rows.length, rows };
       });
-      domains.sort(byDomainOrder); // 도메인 번호 순, 미지정 뒤 (Q4)
-      const allRows = domains.flatMap((d) => d.rows);
-      return { track, period: computeTrackPeriod(allRows), domains, rows: allRows };
+      modules.sort(byModuleOrder); // 모듈 번호 순, 미지정 뒤 (Q4)
+      const allRows = modules.flatMap((m) => m.rows);
+      return { track, period: computeTrackPeriod(allRows), modules, rows: allRows };
     })
     .sort(byTrackName); // Track명 순, 미지정 뒤 (Q3)
 

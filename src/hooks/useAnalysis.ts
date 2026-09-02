@@ -130,7 +130,7 @@ function runPipeline(parsed: ParseExcelResult, fileName: string): AnalysisResult
       inspectionDate: normalized.inspectionDate,
       wbsAssignee: normalized.wbsAssignee,
       sktbAssignee: normalized.sktbAssignee,
-      sbfDomain: normalized.sbfDomain,
+      sbfModule: normalized.sbfModule,
       sbfTaskId: normalized.sbfTaskId,
       track: classification.taskType === '상위기획' ? '미지정' : normalized.track,
       taskDescription: classification.taskType === '상위기획' ? normalized.track : '',

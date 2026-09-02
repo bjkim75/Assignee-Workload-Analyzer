@@ -66,7 +66,7 @@ describe('validateSchema', () => {
       expect(result.error.details).toContain('[N]SKT/B점검일');
       expect(result.error.details).toContain('[N]WBS 담당자');
       expect(result.error.details).toContain('[N]SKT/B 담당자');
-      expect(result.error.details).toContain('[N]SBF_도메인');
+      expect(result.error.details).toContain('[N]모듈명');
       expect(result.error.details).toContain('[N]SBF_업무ID/명');
       expect(result.error.details).toContain('[N]WBS Level6');
       expect(result.error.details).toContain('[N]WBS Level7');
@@ -141,5 +141,34 @@ describe('validateSchema', () => {
       expect(result.error.type).toBe('missing_columns');
       expect(result.error.details).toContain('[N]WBS 담당자');
     }
+  });
+
+  it('[N]모듈명 컬럼이 누락되면 missing_columns 오류와 [N]모듈명을 반환한다', () => {
+    // '[N]모듈명'만 제외
+    const headers = REQUIRED_COLUMNS.filter((col) => col !== '[N]모듈명');
+    const parsed = makeParsed({
+      targetSheet: { headers: [...headers], rows: [] },
+    });
+    const result = validateSchema(parsed);
+
+    expect(result.valid).toBe(false);
+    if (!result.valid) {
+      expect(result.error.type).toBe('missing_columns');
+      expect(result.error.details).toEqual(['[N]모듈명']);
+      expect(result.error.message).toContain('[N]모듈명');
+    }
+  });
+
+  it('[N]SBF_도메인은 더 이상 필수가 아니므로 없어도 검증에 성공한다', () => {
+    // 필수 컬럼은 모두 존재하고, deprecated된 '[N]SBF_도메인'은 포함하지 않음
+    const headers = makeFullHeaders();
+    expect(headers).not.toContain('[N]SBF_도메인');
+
+    const parsed = makeParsed({
+      targetSheet: { headers, rows: [{ '요약': 'test' }] },
+    });
+    const result = validateSchema(parsed);
+
+    expect(result.valid).toBe(true);
   });
 });

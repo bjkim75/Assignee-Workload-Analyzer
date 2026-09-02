@@ -112,7 +112,7 @@ export function FilterPanel({ activeTab }: FilterPanelProps) {
         analysisStatuses: [] as string[],
         wbsAssignees: [] as string[],
         sktbAssignees: [] as string[],
-        sbfDomains: [] as string[],
+        sbfModules: [] as string[],
         sbfTaskIds: [] as string[],
         tracks: [] as string[],
         wbsLevel7s: [] as string[],
@@ -127,7 +127,7 @@ export function FilterPanel({ activeTab }: FilterPanelProps) {
     const analysisStatusesSet = new Set<string>();
     const wbsAssigneesSet = new Set<string>();
     const sktbAssigneesSet = new Set<string>();
-    const sbfDomainsSet = new Set<string>();
+    const sbfModulesSet = new Set<string>();
     const sbfTaskIdsSet = new Set<string>();
     const tracksSet = new Set<string>();
     const wbsLevel7sSet = new Set<string>();
@@ -145,7 +145,7 @@ export function FilterPanel({ activeTab }: FilterPanelProps) {
       analysisStatusesSet.add(ticket.analysisStatus);
       wbsAssigneesSet.add(ticket.wbsAssignee);
       sktbAssigneesSet.add(ticket.sktbAssignee);
-      if (ticket.sbfDomain) sbfDomainsSet.add(ticket.sbfDomain);
+      if (ticket.sbfModule) sbfModulesSet.add(ticket.sbfModule);
       if (ticket.sbfTaskId) sbfTaskIdsSet.add(ticket.sbfTaskId);
       tracksSet.add(ticket.track);
       if (ticket.wbsLevel7) wbsLevel7sSet.add(ticket.wbsLevel7);
@@ -159,7 +159,7 @@ export function FilterPanel({ activeTab }: FilterPanelProps) {
       analysisStatuses: Array.from(analysisStatusesSet).sort(),
       wbsAssignees: Array.from(wbsAssigneesSet).sort(),
       sktbAssignees: Array.from(sktbAssigneesSet).sort(),
-      sbfDomains: Array.from(sbfDomainsSet).sort(),
+      sbfModules: Array.from(sbfModulesSet).sort(),
       sbfTaskIds: Array.from(sbfTaskIdsSet).sort(),
       tracks: Array.from(tracksSet).sort(),
       wbsLevel7s: Array.from(wbsLevel7sSet).sort(),
@@ -182,7 +182,7 @@ export function FilterPanel({ activeTab }: FilterPanelProps) {
       filters.analysisStatuses.length > 0 ||
       filters.wbsAssignees.length > 0 ||
       filters.sktbAssignees.length > 0 ||
-      filters.sbfDomains.length > 0 ||
+      filters.sbfModules.length > 0 ||
       filters.sbfTaskIds.length > 0 ||
       filters.tracks.length > 0 ||
       filters.wbsLevel7s.length > 0
@@ -223,7 +223,7 @@ export function FilterPanel({ activeTab }: FilterPanelProps) {
           <p className="text-sm text-gray-500">
             {activeTab === 'sbf-task-id' 
               ? 'SBF 업무 ID 분석은 전체 데이터를 대상으로 분석합니다. (필터 비활성)'
-              : '도메인 칸반보드는 자체 필터를 사용합니다. (필터 비활성)'}
+              : '모듈 칸반보드는 자체 필터를 사용합니다. (필터 비활성)'}
           </p>
         </div>
       )}

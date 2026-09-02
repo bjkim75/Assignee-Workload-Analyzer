@@ -29,8 +29,8 @@ interface TaskIdRow {
   columns: Map<string, CardData[]>;
 }
 
-interface DomainGroup {
-  domain: string;
+interface ModuleGroup {
+  module: string;
   totalTickets: number;
   taskIdRows: TaskIdRow[];
 }
@@ -214,16 +214,16 @@ function DetailItem({ label, value }: { label: string; value: string }) {
   );
 }
 
-// ===== Domain Kanban Matrix =====
+// ===== Module Kanban Matrix =====
 
-function DomainKanbanMatrix({
+function ModuleKanbanMatrix({
   group,
   isCollapsed,
   onToggle,
   selectedTicketKey,
   onSelectTicket,
 }: {
-  group: DomainGroup;
+  group: ModuleGroup;
   isCollapsed: boolean;
   onToggle: () => void;
   selectedTicketKey: string | null;
@@ -231,14 +231,14 @@ function DomainKanbanMatrix({
 }) {
   return (
     <div className="rounded-lg border border-gray-200 bg-white">
-      {/* Domain header */}
+      {/* Module header */}
       <button
         type="button"
         onClick={onToggle}
         className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-gray-50"
       >
         <span className="text-sm text-gray-500">{isCollapsed ? '▶' : '▼'}</span>
-        <span className="text-base font-semibold text-gray-800">{group.domain}</span>
+        <span className="text-base font-semibold text-gray-800">{group.module}</span>
         <span className="text-sm text-gray-500">({group.totalTickets}건)</span>
       </button>
 
@@ -302,10 +302,10 @@ function DomainKanbanMatrix({
 
 // ===== Main View =====
 
-export default function DomainKanbanView() {
+export default function ModuleKanbanView() {
   const { taskIdGroups, isReady } = useSbfAnalysis();
 
-  const [collapsedDomains, setCollapsedDomains] = useState<Set<string>>(new Set());
+  const [collapsedModules, setCollapsedModules] = useState<Set<string>>(new Set());
   const [filter, setFilter] = useState<FilterState>(EMPTY_FILTER);
   const [selectedTicketKey, setSelectedTicketKey] = useState<string | null>(null);
   const [activeChips, setActiveChips] = useState<Set<string>>(DEFAULT_ACTIVE_CHIPS);
@@ -350,16 +350,16 @@ export default function DomainKanbanView() {
     return true;
   }
 
-  // Domain grouping with taskId rows
-  const domainGroups = useMemo<DomainGroup[]>(() => {
+  // Module grouping with taskId rows
+  const moduleGroups = useMemo<ModuleGroup[]>(() => {
     if (taskIdGroups.length === 0) return [];
 
-    const domainMap = new Map<string, Map<string, SbfTicket[]>>();
+    const moduleMap = new Map<string, Map<string, SbfTicket[]>>();
 
     for (const group of taskIdGroups) {
-      const domain = group.domain || '미지정';
-      if (!domainMap.has(domain)) domainMap.set(domain, new Map());
-      const taskMap = domainMap.get(domain)!;
+      const module = group.module || '미지정';
+      if (!moduleMap.has(module)) moduleMap.set(module, new Map());
+      const taskMap = moduleMap.get(module)!;
 
       for (const ticket of group.tickets) {
         if (!matchesFilter(ticket)) continue;
@@ -369,14 +369,14 @@ export default function DomainKanbanView() {
       }
     }
 
-    return Array.from(domainMap.entries())
+    return Array.from(moduleMap.entries())
       .filter(([, taskMap]) => {
         for (const tickets of taskMap.values()) {
           if (tickets.length > 0) return true;
         }
         return false;
       })
-      .map(([domain, taskMap]) => {
+      .map(([module, taskMap]) => {
         let totalTickets = 0;
         const taskIdRows: TaskIdRow[] = [];
 
@@ -402,21 +402,21 @@ export default function DomainKanbanView() {
 
         taskIdRows.sort((a, b) => a.taskId.localeCompare(b.taskId, 'ko'));
 
-        return { domain, totalTickets, taskIdRows };
+        return { module, totalTickets, taskIdRows };
       })
       .sort((a, b) => {
-        if (a.domain === '미지정') return 1;
-        if (b.domain === '미지정') return -1;
-        return a.domain.localeCompare(b.domain, 'ko');
+        if (a.module === '미지정') return 1;
+        if (b.module === '미지정') return -1;
+        return a.module.localeCompare(b.module, 'ko');
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [taskIdGroups, filter, activeChips]);
 
-  function toggleDomain(domain: string) {
-    setCollapsedDomains((prev) => {
+  function toggleModule(module: string) {
+    setCollapsedModules((prev) => {
       const next = new Set(prev);
-      if (next.has(domain)) next.delete(domain);
-      else next.add(domain);
+      if (next.has(module)) next.delete(module);
+      else next.add(module);
       return next;
     });
   }
@@ -432,27 +432,27 @@ export default function DomainKanbanView() {
   if (!isReady) {
     return (
       <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-gray-900">도메인 칸반보드</h2>
+        <h2 className="text-lg font-semibold text-gray-900">모듈 칸반보드</h2>
         <p className="mt-2 text-sm text-gray-500">파일을 업로드하면 칸반보드가 표시됩니다.</p>
       </div>
     );
   }
 
-  if (domainGroups.length === 0 && !hasFilter && activeChips.size === 0) {
+  if (moduleGroups.length === 0 && !hasFilter && activeChips.size === 0) {
     return (
       <div className="rounded-lg border border-gray-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-gray-900">도메인 칸반보드</h2>
+        <h2 className="text-lg font-semibold text-gray-900">모듈 칸반보드</h2>
         <p className="mt-2 text-sm text-gray-500">표시할 데이터가 없습니다.</p>
       </div>
     );
   }
 
-  const totalTickets = domainGroups.reduce((s, g) => s + g.totalTickets, 0);
+  const totalTickets = moduleGroups.reduce((s, g) => s + g.totalTickets, 0);
 
   // 선택된 티켓 찾기
   let selectedTicket: SbfTicket | null = null;
   if (selectedTicketKey) {
-    for (const group of domainGroups) {
+    for (const group of moduleGroups) {
       for (const row of group.taskIdRows) {
         for (const cards of row.columns.values()) {
           const found = cards.find(c => (c.ticket.jiraKey || c.ticket.id) === selectedTicketKey);
@@ -468,23 +468,23 @@ export default function DomainKanbanView() {
     <div className="flex flex-col" onClick={handleBackgroundClick}>
       {/* 상단 고정 영역 */}
       <div className="shrink-0 space-y-2 pb-2">
-        <h2 className="text-lg font-semibold text-gray-900">도메인 칸반보드</h2>
+        <h2 className="text-lg font-semibold text-gray-900">모듈 칸반보드</h2>
         <p className="text-sm text-gray-500">
-          {domainGroups.length}개 도메인, 총 {totalTickets}건
+          {moduleGroups.length}개 모듈, 총 {totalTickets}건
         </p>
 
         {/* 전체 펼치기/닫기 */}
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={() => setCollapsedDomains(new Set())}
+            onClick={() => setCollapsedModules(new Set())}
             className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50"
           >
             전체 펼치기
           </button>
           <button
             type="button"
-            onClick={() => setCollapsedDomains(new Set(domainGroups.map(g => g.domain)))}
+            onClick={() => setCollapsedModules(new Set(moduleGroups.map(g => g.module)))}
             className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50"
           >
             전체 닫기
@@ -550,20 +550,20 @@ export default function DomainKanbanView() {
         )}
       </div>
 
-      {/* 하단 스크롤 영역: 도메인 섹션들 */}
+      {/* 하단 스크롤 영역: 모듈 섹션들 */}
       <div className="overflow-y-auto space-y-3" style={{ maxHeight: 'calc(100vh - 280px)' }}>
-        {domainGroups.length === 0 && (hasFilter || activeChips.size > 0) && (
+        {moduleGroups.length === 0 && (hasFilter || activeChips.size > 0) && (
           <div className="rounded-lg border border-gray-200 bg-white p-4">
             <p className="text-sm text-gray-500">필터 조건에 맞는 데이터가 없습니다.</p>
           </div>
         )}
 
-        {domainGroups.map((group) => (
-          <DomainKanbanMatrix
-            key={group.domain}
+        {moduleGroups.map((group) => (
+          <ModuleKanbanMatrix
+            key={group.module}
             group={group}
-            isCollapsed={collapsedDomains.has(group.domain)}
-            onToggle={() => toggleDomain(group.domain)}
+            isCollapsed={collapsedModules.has(group.module)}
+            onToggle={() => toggleModule(group.module)}
             selectedTicketKey={selectedTicketKey}
             onSelectTicket={setSelectedTicketKey}
           />

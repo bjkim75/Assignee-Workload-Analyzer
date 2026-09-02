@@ -39,8 +39,8 @@ export interface ParsedTicket {
   wbsAssignee: string;
   /** SKT/B 담당자 (trim 적용, 빈값은 "미지정") */
   sktbAssignee: string;
-  /** SBF 도메인 */
-  sbfDomain: string;
+  /** 모듈명 */
+  sbfModule: string;
   /** SBF 업무ID/명 */
   sbfTaskId: string;
   /** Track (WBS Level6, 상세설계일 때만 유효. 상위기획은 "미지정") */
@@ -142,7 +142,7 @@ export interface FilterState {
   analysisStatuses: string[];
   wbsAssignees: string[];
   sktbAssignees: string[];
-  sbfDomains: string[];
+  sbfModules: string[];
   tracks: string[];
   sbfTaskIds: string[];
   wbsLevel7s: string[];

@@ -26,7 +26,7 @@ function createTestTicket(overrides: Partial<ParsedTicket> = {}): ParsedTicket {
     inspectionDate: null,
     wbsAssignee: '홍길동',
     sktbAssignee: '김철수',
-    sbfDomain: 'BSS',
+    sbfModule: 'BSS',
     sbfTaskId: 'B1002',
     track: 'Track#1',
     taskDescription: '',
@@ -124,12 +124,12 @@ describe('aggregateByTaskId', () => {
     expect(dupWarning!.message).toContain('DUP-1');
   });
 
-  it('idType, domain, tracks, taskName을 올바르게 설정한다', () => {
+  it('idType, module, tracks, taskName을 올바르게 설정한다', () => {
     const tickets = [
       createTestTicket({
         jiraKey: 'A-1',
         sbfTaskId: 'B1002',
-        sbfDomain: 'BSS',
+        sbfModule: 'BSS',
         track: 'Track#1',
         wbsLevel7: '결제 처리',
       }),
@@ -139,9 +139,22 @@ describe('aggregateByTaskId', () => {
     const group = groups[0];
 
     expect(group.idType).toBe('SBF_DETAIL_ID');
-    expect(group.domain).toBe('BSS');
+    expect(group.module).toBe('BSS');
     expect(group.tracks).toContain('Track#1');
     expect(group.taskName).toBe('결제 처리');
+  });
+
+  it('module은 미지정이 아닌 첫 번째 모듈명 값을 사용한다', () => {
+    const tickets = [
+      createTestTicket({ jiraKey: 'A-1', sbfTaskId: 'B1002', sbfModule: '' }),
+      createTestTicket({ jiraKey: 'A-2', sbfTaskId: 'B1002', sbfModule: '[T기획]CVM' }),
+      createTestTicket({ jiraKey: 'A-3', sbfTaskId: 'B1002', sbfModule: '[T기획]상담' }),
+    ];
+
+    const groups = aggregateByTaskId(tickets);
+    const group = groups.find(g => g.taskId === 'B1002')!;
+
+    expect(group.module).toBe('[T기획]CVM');
   });
 });
 
@@ -167,7 +180,7 @@ describe('computeTaskIdStatus', () => {
       inspectionDate: null,
       wbsAssignee: '홍길동',
       sktbAssignee: '김철수',
-      sbfDomain: 'BSS',
+      sbfModule: 'BSS',
       sbfTaskId: 'B1002',
       track: 'Track#1',
       taskDescription: '',
@@ -193,7 +206,7 @@ describe('computeTaskIdStatus', () => {
       taskId: 'B1002',
       taskName: '결제 처리',
       idType: 'SBF_DETAIL_ID',
-      domain: 'BSS',
+      module: 'BSS',
       tracks: ['Track#1'],
       tickets,
       currentMilestone: null,
@@ -339,7 +352,7 @@ describe('computeTaskIdStatus - Milestone 역전 탐지', () => {
       inspectionDate: null,
       wbsAssignee: '홍길동',
       sktbAssignee: '김철수',
-      sbfDomain: 'BSS',
+      sbfModule: 'BSS',
       sbfTaskId: 'B1002',
       track: 'Track#1',
       taskDescription: '',
@@ -359,7 +372,7 @@ describe('computeTaskIdStatus - Milestone 역전 탐지', () => {
       taskId: 'B1002',
       taskName: '결제 처리',
       idType: 'SBF_DETAIL_ID',
-      domain: 'BSS',
+      module: 'BSS',
       tracks: ['Track#1'],
       tickets,
       currentMilestone: null,
@@ -446,7 +459,7 @@ describe('computeCompletionRate', () => {
       inspectionDate: null,
       wbsAssignee: '홍길동',
       sktbAssignee: '김철수',
-      sbfDomain: 'BSS',
+      sbfModule: 'BSS',
       sbfTaskId: 'B1002',
       track: 'Track#1',
       taskDescription: '',
@@ -474,7 +487,7 @@ describe('computeCompletionRate', () => {
       taskId: 'B1002',
       taskName: '결제 처리',
       idType: 'SBF_DETAIL_ID',
-      domain: 'BSS',
+      module: 'BSS',
       tracks: ['Track#1'],
       tickets,
       currentMilestone: null,
@@ -511,7 +524,7 @@ describe('computeCompletionRate', () => {
       taskId: 'B1002',
       taskName: '결제 처리',
       idType: 'SBF_DETAIL_ID',
-      domain: 'BSS',
+      module: 'BSS',
       tracks: ['Track#1'],
       tickets,
       currentMilestone: null,
@@ -547,7 +560,7 @@ describe('computeCompletionRate', () => {
       taskId: 'B1002',
       taskName: '결제 처리',
       idType: 'SBF_DETAIL_ID',
-      domain: 'BSS',
+      module: 'BSS',
       tracks: ['Track#1'],
       tickets,
       currentMilestone: null,

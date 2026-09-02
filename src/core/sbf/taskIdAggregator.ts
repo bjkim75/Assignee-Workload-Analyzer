@@ -93,9 +93,9 @@ export function aggregateByTaskId(tickets: ParsedTicket[]): TaskIdGroup[] {
 function buildTaskIdGroup(taskId: string, tickets: ParsedTicket[]): TaskIdGroup {
   const idType = classifyIdType(taskId);
 
-  // 도메인: unique 도메인 수집
-  const domains = [...new Set(tickets.map(t => t.sbfDomain).filter(d => d !== ''))];
-  const domain = domains[0] ?? '';
+  // 모듈: unique 모듈 수집
+  const modules = [...new Set(tickets.map(t => t.sbfModule).filter(d => d !== ''))];
+  const module = modules[0] ?? '';
 
   // Track 수집
   const tracks = [...new Set(tickets.map(t => t.track).filter(t => t !== '' && t !== '미지정'))];
@@ -192,7 +192,7 @@ function buildTaskIdGroup(taskId: string, tickets: ParsedTicket[]): TaskIdGroup 
     taskId,
     taskName,
     idType,
-    domain,
+    module,
     tracks,
     tickets: sbfTickets,
     currentMilestone: null,

@@ -25,7 +25,7 @@ export interface FilteredData {
  * - taskTypes, detailSubTypes: 업무 유형 기반 필터
  * - originalStatuses, analysisStatuses: 상태 기반 필터
  * - wbsAssignees, sktbAssignees: 담당자 기반 필터
- * - sbfDomains, tracks, wbsLevel7s: 도메인/Track 기반 필터
+ * - sbfModules, tracks, wbsLevel7s: 모듈/Track 기반 필터
  */
 export function applyFilters(
   tickets: ParsedTicket[],
@@ -83,9 +83,9 @@ export function applyFilters(
       if (!filters.sktbAssignees.includes(ticket.sktbAssignee)) return false;
     }
 
-    // sbfDomains 필터
-    if (filters.sbfDomains.length > 0) {
-      if (!filters.sbfDomains.includes(ticket.sbfDomain)) return false;
+    // sbfModules 필터
+    if (filters.sbfModules.length > 0) {
+      if (!filters.sbfModules.includes(ticket.sbfModule)) return false;
     }
 
     // sbfTaskIds 필터

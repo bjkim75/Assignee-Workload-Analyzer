@@ -45,7 +45,7 @@ export type WarningType =
   | 'milestone_reversal'
   | 'duplicate_jira_key'
   | 'multi_track'
-  | 'multi_domain'
+  | 'multi_module'
   | 'unclassified_milestone'
   | 'unlinked_upper'
   | 'unlinked_detail'
@@ -96,7 +96,7 @@ export interface TaskIdGroup {
   taskId: string;
   taskName: string;
   idType: IdType;
-  domain: string;
+  module: string;
   tracks: string[];
   tickets: SbfTicket[];
 

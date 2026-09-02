@@ -153,7 +153,7 @@ describe('normalizeRow', () => {
       '[N]SKT/B점검일': '2026-03-15',
       '[N]WBS 담당자': '  홍길동  ',
       '[N]SKT/B 담당자': '김철수',
-      '[N]SBF_도메인': 'BSS',
+      '[N]모듈명': 'BSS',
       '[N]SBF_업무ID/명': 'SBF-001',
       '[N]WBS Level6': 'Track A',
       '[N]WBS Level7': 'Sub-track 1',
@@ -170,7 +170,7 @@ describe('normalizeRow', () => {
     expect(result.inspectionDate).toBe('2026-03-15');
     expect(result.wbsAssignee).toBe('홍길동');
     expect(result.sktbAssignee).toBe('김철수');
-    expect(result.sbfDomain).toBe('BSS');
+    expect(result.sbfModule).toBe('BSS');
     expect(result.sbfTaskId).toBe('SBF-001');
     expect(result.track).toBe('Track A');
     expect(result.wbsLevel7).toBe('Sub-track 1');
@@ -187,7 +187,7 @@ describe('normalizeRow', () => {
       '[N]SKT/B점검일': null,
       '[N]WBS 담당자': '',
       '[N]SKT/B 담당자': '   ',
-      '[N]SBF_도메인': '',
+      '[N]모듈명': '',
       '[N]SBF_업무ID/명': '',
       '[N]WBS Level6': '',
       '[N]WBS Level7': '',
@@ -204,7 +204,7 @@ describe('normalizeRow', () => {
     expect(result.inspectionDate).toBeNull();
     expect(result.wbsAssignee).toBe(UNASSIGNED_LABEL);
     expect(result.sktbAssignee).toBe(UNASSIGNED_LABEL);
-    expect(result.sbfDomain).toBe('');
+    expect(result.sbfModule).toBe('');
     expect(result.sbfTaskId).toBe('');
     expect(result.track).toBe(UNASSIGNED_LABEL);
     expect(result.wbsLevel7).toBe('');
@@ -224,7 +224,7 @@ describe('normalizeRow', () => {
     expect(result.inspectionDate).toBeNull();
     expect(result.wbsAssignee).toBe(UNASSIGNED_LABEL);
     expect(result.sktbAssignee).toBe(UNASSIGNED_LABEL);
-    expect(result.sbfDomain).toBe('');
+    expect(result.sbfModule).toBe('');
     expect(result.sbfTaskId).toBe('');
     expect(result.track).toBe(UNASSIGNED_LABEL);
     expect(result.wbsLevel7).toBe('');
@@ -241,7 +241,7 @@ describe('normalizeRow', () => {
       '[N]SKT/B점검일': 46091, // 2026-03-10
       '[N]WBS 담당자': '이영희',
       '[N]SKT/B 담당자': '박지수',
-      '[N]SBF_도메인': 'OSS',
+      '[N]모듈명': 'OSS',
       '[N]SBF_업무ID/명': 'SBF-002',
       '[N]WBS Level6': 'Track B',
       '[N]WBS Level7': '',
@@ -258,9 +258,39 @@ describe('normalizeRow', () => {
     expect(result.inspectionDate).toBe('2026-03-10');
     expect(result.wbsAssignee).toBe('이영희');
     expect(result.sktbAssignee).toBe('박지수');
-    expect(result.sbfDomain).toBe('OSS');
+    expect(result.sbfModule).toBe('OSS');
     expect(result.sbfTaskId).toBe('SBF-002');
     expect(result.track).toBe('Track B');
     expect(result.wbsLevel7).toBe('');
+  });
+
+  it('reads [N]모듈명 into sbfModule with surrounding whitespace trimmed', () => {
+    const row: Record<string, unknown> = {
+      '[N]모듈명': '  [T기획]CVM  ',
+    };
+
+    const result = normalizeRow(row);
+
+    expect(result.sbfModule).toBe('[T기획]CVM');
+  });
+
+  it('normalizes whitespace-only [N]모듈명 to empty string', () => {
+    const row: Record<string, unknown> = {
+      '[N]모듈명': '   ',
+    };
+
+    const result = normalizeRow(row);
+
+    expect(result.sbfModule).toBe('');
+  });
+
+  it('ignores [N]SBF_도메인 and yields empty sbfModule when [N]모듈명 is absent', () => {
+    const row: Record<string, unknown> = {
+      '[N]SBF_도메인': 'BSS',
+    };
+
+    const result = normalizeRow(row);
+
+    expect(result.sbfModule).toBe('');
   });
 });

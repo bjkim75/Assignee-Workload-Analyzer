@@ -17,7 +17,7 @@ export const DEFAULT_FILTERS: FilterState = {
   analysisStatuses: [],
   wbsAssignees: [],
   sktbAssignees: [],
-  sbfDomains: [],
+  sbfModules: [],
   sbfTaskIds: [],
   tracks: [],
   wbsLevel7s: [],

@@ -59,7 +59,7 @@ function createSbfTicket(overrides: Partial<SbfTicket> = {}): SbfTicket {
     inspectionDate: null,
     wbsAssignee: '홍길동',
     sktbAssignee: '김철수',
-    sbfDomain: 'BSS',
+    sbfModule: 'BSS',
     sbfTaskId: 'B1002',
     track: 'Track#1',
     taskDescription: '',
@@ -90,7 +90,7 @@ function createTaskIdGroup(overrides: Partial<TaskIdGroup> = {}): TaskIdGroup {
     taskId: 'B1002',
     taskName: '결제 처리',
     idType: 'SBF_DETAIL_ID',
-    domain: 'BSS',
+    module: 'BSS',
     tracks: ['Track#1'],
     tickets,
     currentMilestone: null,
@@ -278,19 +278,19 @@ describe('hasValidPlanDates', () => {
 //
 // buildTimelineHierarchy / computeTrackPeriod 검증에는 아래 분포가 필요하다:
 //   - 여러 track (다중 Track 중복 행 경로 커버)
-//   - 여러 domain (도메인 그룹핑/정렬 경로 커버)
+//   - 여러 module (모듈 그룹핑/정렬 경로 커버)
 //   - 유효/무효 날짜 혼합 (hasValidPlanDates 필터 경로 + 막대 유무 경로 커버)
 //     · 유효: planStart <= planEnd
 //     · 무효: null / 역전(start > end)
-// 상단의 sbfTicketArb는 track/domain/날짜를 고정하므로 재사용하지 않고
+// 상단의 sbfTicketArb는 track/module/날짜를 고정하므로 재사용하지 않고
 // 아래 hierarchyTicketArb / hierarchyGroupArb 로 별도 구성한다.
 // ============================================================
 
 /** track 후보 ('미지정' 포함) */
 const TRACK_CANDIDATES = ['Track#1', 'Track#2', 'Track#3', '미지정', ''];
 
-/** domain 후보 (선두 숫자 있음/없음/미지정/빈값 혼합) */
-const DOMAIN_CANDIDATES = ['1.판매', '2.주문', '10.정산', '고객관리', '미지정', ''];
+/** module 후보 (선두 숫자 있음/없음/미지정/빈값 혼합) */
+const MODULE_CANDIDATES = ['1.판매', '2.주문', '10.정산', '고객관리', '미지정', ''];
 
 /** 'YYYY-MM-DD' 유효 날짜 문자열 생성기 (유효한 월/일 범위 사용). */
 function ymdArb(): fc.Arbitrary<string> {
@@ -358,15 +358,15 @@ function hierarchyTicketArb(): fc.Arbitrary<SbfTicket> {
     );
 }
 
-/** 계층 테스트용 TaskIdGroup 생성기 (domain/taskId를 다양하게, 0~6개 티켓). */
+/** 계층 테스트용 TaskIdGroup 생성기 (module/taskId를 다양하게, 0~6개 티켓). */
 function hierarchyGroupArb(): fc.Arbitrary<TaskIdGroup> {
   return fc
     .record({
       taskId: fc.constantFrom('B1002', 'B3024', 'BA074', 'A0011', 'C9999'),
-      domain: fc.constantFrom(...DOMAIN_CANDIDATES),
+      module: fc.constantFrom(...MODULE_CANDIDATES),
       tickets: fc.array(hierarchyTicketArb(), { minLength: 0, maxLength: 6 }),
     })
-    .map(({ taskId, domain, tickets }) => createTaskIdGroup({ taskId, domain, tickets }));
+    .map(({ taskId, module, tickets }) => createTaskIdGroup({ taskId, module, tickets }));
 }
 
 /** 계층 테스트용 TaskIdGroup 배열 생성기. */
@@ -381,21 +381,21 @@ function hierarchyGroupsArb(): fc.Arbitrary<TaskIdGroup[]> {
 describe('buildTimelineHierarchy (Property 1)', () => {
   // Feature: milestone-timeline, Property 1: 계층 변환은 유효 막대 행을 보존하고 올바른 Track에 배정한다
   // Validates: Requirements 3.1, 8.1
-  it('각 행이 정확히 하나의 (Track,도메인) 그룹에 속하고, 막대 track이 행 track과 일치하며, 도메인 내 업무 ID 오름차순', () => {
+  it('각 행이 정확히 하나의 (Track,모듈) 그룹에 속하고, 막대 track이 행 track과 일치하며, 모듈 내 업무 ID 오름차순', () => {
     fc.assert(
       fc.property(hierarchyGroupsArb(), (groups) => {
-        const tree = buildTimelineHierarchy(groups, { groupByDomain: true });
+        const tree = buildTimelineHierarchy(groups, { groupByModule: true });
 
-        // (a) 모든 리프 TaskIdRow는 정확히 하나의 (Track, 도메인) 그룹에 속한다.
+        // (a) 모든 리프 TaskIdRow는 정확히 하나의 (Track, 모듈) 그룹에 속한다.
         //     → 트리 순회로 각 행 인스턴스가 단 한 번만 등장하는지 확인.
         const seen = new Set<TaskIdRow>();
         for (const track of tree.tracks) {
-          for (const dg of track.domains) {
-            for (const row of dg.rows) {
+          for (const mg of track.modules) {
+            for (const row of mg.rows) {
               // 이 행은 소속 Track 그룹의 track 값과 일치해야 한다.
               expect(row.track).toBe(track.track);
-              // 이 행은 소속 도메인 그룹의 domain 값과 일치해야 한다.
-              expect(row.domain).toBe(dg.domain);
+              // 이 행은 소속 모듈 그룹의 module 값과 일치해야 한다.
+              expect(row.module).toBe(mg.module);
               // 중복 배정 금지 (정확히 하나의 그룹).
               expect(seen.has(row)).toBe(false);
               seen.add(row);
@@ -408,8 +408,8 @@ describe('buildTimelineHierarchy (Property 1)', () => {
               }
             }
 
-            // (c) 도메인 내 행은 업무 ID(taskId) 오름차순 정렬(localeCompare 'ko').
-            const ids = dg.rows.map((r) => r.taskId);
+            // (c) 모듈 내 행은 업무 ID(taskId) 오름차순 정렬(localeCompare 'ko').
+            const ids = mg.rows.map((r) => r.taskId);
             const sortedIds = [...ids].sort((a, b) => a.localeCompare(b, 'ko'));
             expect(ids).toEqual(sortedIds);
           }
@@ -421,21 +421,21 @@ describe('buildTimelineHierarchy (Property 1)', () => {
 });
 
 // ============================================================
-// Property 2: 분과 그룹 토글은 표시 행 수를 보존한다
+// Property 2: 모듈 그룹 토글은 표시 행 수를 보존한다
 // ============================================================
 
 describe('buildTimelineHierarchy (Property 2)', () => {
-  // Feature: milestone-timeline, Property 2: 분과 그룹 토글은 표시 행 수를 보존한다
+  // Feature: milestone-timeline, Property 2: 모듈 그룹 토글은 표시 행 수를 보존한다
   // Validates: Requirements 3.4
-  it('groupByDomain true/false 트리의 리프 TaskIdRow 총 개수가 동일하다', () => {
+  it('groupByModule true/false 트리의 리프 TaskIdRow 총 개수가 동일하다', () => {
     fc.assert(
       fc.property(hierarchyGroupsArb(), (groups) => {
-        const grouped = buildTimelineHierarchy(groups, { groupByDomain: true });
-        const flat = buildTimelineHierarchy(groups, { groupByDomain: false });
+        const grouped = buildTimelineHierarchy(groups, { groupByModule: true });
+        const flat = buildTimelineHierarchy(groups, { groupByModule: false });
 
         const countLeaves = (tree: ReturnType<typeof buildTimelineHierarchy>): number =>
           tree.tracks.reduce(
-            (sum, tr) => sum + tr.domains.reduce((s, d) => s + d.rows.length, 0),
+            (sum, tr) => sum + tr.modules.reduce((s, m) => s + m.rows.length, 0),
             0
           );
 
@@ -443,6 +443,49 @@ describe('buildTimelineHierarchy (Property 2)', () => {
       }),
       { numRuns: 200 }
     );
+  });
+});
+
+// ============================================================
+// 예제 기반: Module_Sort_Order 정렬 (R10.4 / R4.4, R4.5)
+//
+// 모듈명에 선두 숫자 접두어가 없을 때 한국어 로케일 문자열 정렬이 적용되고,
+// '미지정' 그룹이 항상 맨 뒤에 배치되는지 예제로 검증한다.
+// (실제 모듈명 '[T기획]CVM' 등에는 선두 숫자가 없어 문자열 정렬 경로로 동작한다.)
+// ============================================================
+
+describe('buildTimelineHierarchy - Module_Sort_Order (예제)', () => {
+  it('선두 숫자 없는 모듈명은 한국어 문자열 오름차순, 미지정은 맨 뒤', () => {
+    // 동일 Track에 서로 다른 모듈 3종을 배치한다. 유효 계획일정을 가진 티켓으로 구성.
+    const groups: TaskIdGroup[] = [
+      createTaskIdGroup({
+        taskId: 'B0002',
+        module: '[T기획]상담',
+        tickets: [createSbfTicket({ track: 'Track#1', sbfTaskId: 'B0002' })],
+      }),
+      createTaskIdGroup({
+        taskId: 'B0003',
+        module: '미지정',
+        tickets: [createSbfTicket({ track: 'Track#1', sbfTaskId: 'B0003' })],
+      }),
+      createTaskIdGroup({
+        taskId: 'B0001',
+        module: '[T기획]CVM',
+        tickets: [createSbfTicket({ track: 'Track#1', sbfTaskId: 'B0001' })],
+      }),
+    ];
+
+    const tree = buildTimelineHierarchy(groups, { groupByModule: true });
+
+    // 단일 Track('Track#1')만 존재한다.
+    expect(tree.tracks).toHaveLength(1);
+    const moduleOrder = tree.tracks[0].modules.map((m) => m.module);
+
+    // 선두 숫자가 없으므로 문자열 정렬(localeCompare 'ko') 경로 → '미지정'은 항상 맨 뒤.
+    const expected = ['[T기획]CVM', '[T기획]상담'].sort((a, b) => a.localeCompare(b, 'ko'));
+    expect(moduleOrder).toEqual([...expected, '미지정']);
+    // '미지정' 그룹이 정렬 결과의 맨 뒤에 위치한다.
+    expect(moduleOrder[moduleOrder.length - 1]).toBe('미지정');
   });
 });
 
@@ -457,7 +500,7 @@ describe('computeTrackPeriod (Property 3)', () => {
     fc.assert(
       fc.property(hierarchyGroupsArb(), (groups) => {
         // 계층을 만들어 실제 rows(막대 포함)를 얻는다. (bars는 hasValidPlanDates 통과분만 포함)
-        const tree = buildTimelineHierarchy(groups, { groupByDomain: true });
+        const tree = buildTimelineHierarchy(groups, { groupByModule: true });
 
         for (const track of tree.tracks) {
           const rows = track.rows;
@@ -532,7 +575,7 @@ function computedTimeScaleArb(): fc.Arbitrary<TimeScale> {
   return fc
     .record({ groups: hierarchyGroupsArb(), unit: timeUnitArb() })
     .map(({ groups, unit }) => {
-      const tree = buildTimelineHierarchy(groups, { groupByDomain: true });
+      const tree = buildTimelineHierarchy(groups, { groupByModule: true });
       return computeTimeScale(tree, unit);
     });
 }

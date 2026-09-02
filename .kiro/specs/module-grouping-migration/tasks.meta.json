@@ -1,0 +1,429 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 `src/core/types.ts` 필드 리네이밍": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259747507
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259762930
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259833834
+      }
+    ],
+    "1.2 `src/core/sbf/types.ts` 필드/타입 리터럴 리네이밍": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259747597
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259764294
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259835047
+      }
+    ],
+    "2.1 `src/core/normalizer.ts` 소스 컬럼 스위칭 + 필드 리네이밍": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259747650
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259841873
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260017527
+      }
+    ],
+    "2.2 `src/utils/constants.ts` 필수 컬럼 구성 변경": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259747710
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259842938
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260016451
+      }
+    ],
+    "2.3 `src/hooks/useAnalysis.ts` 필드 전파 갱신": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259747771
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260024066
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260186228
+      }
+    ],
+    "3.1 `src/core/sbf/taskIdAggregator.ts` 필드/변수 리네이밍": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259747834
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260025138
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260187493
+      }
+    ],
+    "3.2 `src/core/sbf/timelineLayout.ts` 그룹핑 심볼 일괄 리네이밍": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259747885
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260026645
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260189013
+      }
+    ],
+    "3.3 `src/core/aggregator.ts` 필터/필드 참조 리네이밍": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259747932
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260027657
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260190193
+      }
+    ],
+    "4.1 `src/components/layout/FilterPanel.tsx` 모듈 필터 옵션 전환": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259747977
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260198986
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260491407
+      }
+    ],
+    "4.2 `src/components/views/TrackView.tsx` 필드 참조 리네이밍": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748027
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260199950
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260490485
+      }
+    ],
+    "4.3 `src/components/views/DomainKanbanView.tsx` 컴포넌트/심볼/라벨 모듈화": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748078
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260201431
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260488063
+      }
+    ],
+    "4.4 타임라인 3파일 `groupByModule` 일괄 전환": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748141
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260202752
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260488952
+      }
+    ],
+    "4.5 `src/components/views/DetailView.tsx` 모듈 컬럼 전환": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748197
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260204060
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260486156
+      }
+    ],
+    "4.6 `src/components/views/SBFTaskIdView.tsx` 모듈 컬럼/라벨/경고 전환": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748248
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260500225
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260609224
+      }
+    ],
+    "4.7 `src/components/layout/TabNavigation.tsx` 탭 라벨 변경": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748318
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260501665
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260611602
+      }
+    ],
+    "5.1 `src/export/csvExporter.ts` 헤더/값 전환": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748371
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260502915
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260608145
+      }
+    ],
+    "5.2 `src/export/excelExporter.ts` 헤더/키/값 전환": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748424
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260504271
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260610540
+      }
+    ],
+    "6. 체크포인트 - 소스 컴파일 확인": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748479
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260707380
+      }
+    ],
+    "7.1 `src/core/normalizer.test.ts` 갱신·보강": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748533
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260714768
+      }
+    ],
+    "7.2 `src/core/parser.test.ts` 갱신": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748595
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260716165
+      }
+    ],
+    "7.3 `src/core/validator.test.ts` 갱신·보강": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748644
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260717312
+      }
+    ],
+    "7.4 `src/core/sbf/taskIdAggregator.test.ts` 갱신·보강": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748692
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260719464
+      }
+    ],
+    "7.5 `src/core/monthlyAllocator.test.ts` 갱신": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748734
+      },
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260719614
+      }
+    ],
+    "7.6 `src/core/sbf/__tests__/timelineLayout.test.ts` 갱신·보강": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748792
+      }
+    ],
+    "7.7 `src/__tests__/integration/pipeline.test.ts` 갱신·보강": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748848
+      }
+    ],
+    "7.8 내보내기 헤더/값 검증 보강": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748892
+      }
+    ],
+    "8. 최종 체크포인트 - 전수 검증": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259748939
+      }
+    ],
+    "1. 데이터/타입 계층 리네이밍": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788259835113
+      }
+    ],
+    "2. 파싱/검증 계층 전환": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260186325
+      }
+    ],
+    "3. 집계/레이아웃 계층 리네이밍 (정렬/그룹핑 로직 불변)": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260190276
+      }
+    ],
+    "5. 내보내기 계층 리네이밍": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260610612
+      }
+    ],
+    "4. 필터/UI 계층 리네이밍": [
+      {
+        "executionId": "2b2ec532-b08f-4605-8e2b-c26f8f0d55a6",
+        "chatSessionId": "sess_836cdfc3-3d5e-4468-aad0-0e47e6c9fc67",
+        "timestamp": 1788260611713
+      }
+    ]
+  }
+}
